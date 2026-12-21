@@ -12,7 +12,7 @@
   |                                                                        |
   |   Built with Claude, Anthropic's latest advanced AI, via Claude Code.  |
   |   Every line of HTML, CSS, and JavaScript was written by an AI,        |
-  |   including the arcade games and the rok.sh terminal.                  |
+  |   including the game and the rok.sh terminal.                          |
   |                                                                        |
   |   No frameworks. No build tools. No npm install.                       |
   |   Just one HTML file and vibes.                                        |
@@ -82,7 +82,6 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- Press Start 2P (arcade only) is loaded lazily when the arcade scrolls near. -->
     <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <script>
       (function() {
@@ -127,7 +126,6 @@
 
             --font-sans: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
             --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-            --font-pixel: 'Press Start 2P', monospace;
 
             --gutter: clamp(1.25rem, 4vw, 2.5rem);
             --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -438,30 +436,6 @@
         /* ========== GAME ========== */
         .game-section { padding-block: clamp(3.5rem, 8vw, 6rem); }
         .game-wrapper { text-align: center; }
-        .game-tag { display: block; color: var(--muted-foreground); font-size: 0.9375rem; font-weight: 500; margin-bottom: 0.4rem; }
-        .game-frame {
-            display: inline-block;
-            max-width: 100%;
-            border-radius: 0.75rem;
-            overflow: hidden;
-            background: #0a0a12;
-            box-shadow: 0 1px 2px rgba(23, 20, 31, 0.12), 0 18px 40px -18px rgba(23, 20, 31, 0.45);
-        }
-        html.dark .game-frame { box-shadow: 0 0 0 1px var(--border); }
-        #game-canvas { display: block; background: #0a0a12; image-rendering: pixelated; max-width: 100%; height: auto; }
-        .game-info {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0.6rem 0.875rem;
-            background: #0a0a12;
-            border-top: 1px solid #232328;
-            font-family: var(--font-pixel);
-            font-size: 0.5rem;
-            color: #f4f4f5;
-        }
-        .game-score { color: #6ee7b7; }
-        .game-status { color: #a1a1aa; }
         .game-desc { margin-top: 1.25rem; color: var(--muted-foreground); font-size: 0.9375rem; }
         .game-desc.intro { margin: 0 auto 1.75rem; max-width: 52ch; }
         .game-desc kbd {
@@ -473,12 +447,6 @@
             border-radius: 4px;
             color: var(--foreground);
         }
-        .game-tabs { display: inline-flex; gap: 0.25rem; padding: 0.25rem; background: var(--secondary); border-radius: 999px; margin-bottom: 1.75rem; }
-        .game-tabs button {
-            min-height: 44px; padding: 0 1.1rem; border: 0; border-radius: 999px; background: none;
-            font: inherit; font-size: 0.9375rem; font-weight: 600; color: var(--muted-foreground); cursor: pointer;
-        }
-        .game-tabs button[aria-pressed="true"] { background: var(--background); color: var(--foreground); box-shadow: 0 1px 2px rgba(23, 20, 31, 0.16); }
         .mr {
             position: relative; width: min(100%, 860px); margin-inline: auto; aspect-ratio: 16 / 10;
             border-radius: 0.75rem; overflow: hidden; background: #15111f; color: #f4f2fa; text-align: left;
@@ -789,16 +757,16 @@
 ============================================================ -->
 <header class="site-header">
     <nav>
-        <a href="#top" class="brand" aria-label="Auctoritas, home">
+        <a href="#top" class="brand" aria-label="Rok Knez, home">
             <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
-                <rect width="64" height="64" rx="10" fill="#122c68"/>
-                <path fill="none" stroke="#fff" stroke-width="7" stroke-linecap="square" d="M16 50 L32 14 L48 50 M23 38 L41 38"/>
+                <rect width="64" height="64" rx="10" fill="#35177f"/>
+                <path fill="none" stroke="#fff" stroke-width="7" stroke-linecap="square" d="M21 15 V49 M43 15 L23 35 M30 29 L44 49"/>
             </svg>
         </a>
         <div class="nav-actions">
             <a href="#what-i-do">Work</a>
             <a href="#background">Background</a>
-            <a href="#game">Game</a>
+            <a href="#game">Play</a>
             <a href="#contact">Contact</a>
             <button class="term-launch js-only" type="button" id="term-launch" aria-label="Open terminal" title="Open terminal ( ` or ⌘K )">&gt;_</button>
             <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" type="button" id="nav-toggle">
@@ -822,7 +790,7 @@
     <div class="mobile-menu" id="mobile-menu">
         <a href="#what-i-do">Work</a>
         <a href="#background">Background</a>
-        <a href="#game">Game</a>
+        <a href="#game">Play</a>
         <a href="#contact">Contact</a>
     </div>
 </header>
@@ -993,11 +961,6 @@
 <!-- GAME (Easter egg) -->
 <section class="game-section container" id="game" data-reveal>
     <div class="game-wrapper">
-        <div class="game-tabs" role="group" aria-label="Choose a game">
-            <button type="button" aria-pressed="true" data-game="mr">Managing Rok</button>
-            <button type="button" aria-pressed="false" data-game="bc">Bug Crusher</button>
-        </div>
-        <div id="panel-mr">
         <h2 class="game-h2">Managing Rok</h2>
         <p class="game-desc intro">
             You hired him. Now keep him fed with tickets and coffee, and out of meetings, for five sprints.
@@ -1031,24 +994,6 @@
             <span class="hint-keys">Click a bug to assign it &nbsp;&nbsp; <kbd>C</kbd> Coffee &nbsp;&nbsp; <kbd>D</kbd> Decline &nbsp;&nbsp; <kbd>A</kbd> Accept &nbsp;&nbsp; <kbd>P</kbd> Pause</span>
             <span class="hint-touch">Tap bugs to assign them, tap Coffee when he tires</span>
         </p>
-        </div>
-        <div id="panel-bc" hidden>
-        <h2 class="game-h2">Bug Crusher</h2>
-        <p class="game-desc intro">
-            Collect <span style="color:var(--green); font-weight:600;">commits</span>, dodge <span style="color:var(--red); font-weight:600;">bugs</span>, grab <span style="color:var(--amber); font-weight:600;">coffee</span> for slow-mo and a <span style="color:var(--purple); font-weight:600;">code review</span> to survive one hit. Ship v1.0 if you can.
-        </p>
-        <div class="game-frame">
-            <canvas id="game-canvas" width="600" height="400"></canvas>
-            <div class="game-info">
-                <span class="game-score">SCORE: <span id="score-display">0</span></span>
-                <span class="game-status" id="game-status">PRESS START</span>
-            </div>
-        </div>
-        <p class="game-desc">
-            <span class="hint-keys"><kbd>&#8592;</kbd> <kbd>&#8594;</kbd> Move &nbsp;&nbsp; <kbd>SPACE</kbd> Start / Restart &nbsp;&nbsp; <kbd>P</kbd> Pause</span>
-            <span class="hint-touch">Tap to start, drag to move</span>
-        </p>
-        </div>
     </div>
 </section>
 
@@ -1217,475 +1162,6 @@ if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 })();
 
 /* ====================================================
-   BUG CRUSHER
-==================================================== */
-const Game = (function() {
-    const canvas = document.getElementById('game-canvas');
-    if (!canvas) return null;
-    const ctx = canvas.getContext('2d');
-    const section = document.getElementById('game');
-    const scoreDisplay = document.getElementById('score-display');
-    const statusDisplay = document.getElementById('game-status');
-    const W = 600, H = 400, PIXEL = 4;
-    const FONT = '"Press Start 2P", monospace';
-    const STEP = 1000 / 60;           // fixed simulation step: same speed on 60Hz and 120Hz screens
-    const HI_KEY = 'bugcrusher.hi';
-
-    const PAL = {
-        bg: '#0a0a12',
-        player: '#fafafa',
-        engine: '#7c3aed',
-        bug: '#ef4444',
-        bugEye: '#fafafa',
-        bugLeg: '#f87171',
-        commit: '76, 222, 128',
-        star: '244,244,245',
-        coffee: '#f59e0b',
-        coffeeSteam: '#fde68a',
-        shield: '#a78bfa',
-        title: '#7c3aed',
-        sub: '#22c55e',
-        prompt: '#fafafa',
-        gameOver: '#ef4444',
-        score: '#22c55e',
-        hi: '#a78bfa'
-    };
-
-    let state = 'idle';               // idle | playing | paused | gameover
-    let score = 0;
-    let hiScore = parseInt(store.get(HI_KEY) || '0', 10) || 0;
-    let newHi = false;
-    let frame = 0;
-    let difficulty = 1;
-    let shakeTime = 0;
-    let slowmo = 0;                   // frames of slow-motion left
-    let shield = false;
-    let bugClock = 0, commitClock = 0, powerClock = 0;
-
-    const player = { x: W / 2 - 10, y: H - 50, w: 20, h: 20, speed: 4 };
-    const keys = {};
-    let bugs = [], commits = [], powerups = [], particles = [], floaters = [], stars = [];
-
-    for (let i = 0; i < 60; i++) {
-        stars.push({
-            x: Math.random() * W, y: Math.random() * H,
-            s: Math.random() * 2 + 0.5,
-            speed: Math.random() * 0.3 + 0.1,
-            blink: Math.random() * Math.PI * 2
-        });
-    }
-
-    function setStatus(t) { statusDisplay.textContent = t; }
-
-    function start() {
-        state = 'playing';
-        score = 0; frame = 0; difficulty = 1;
-        slowmo = 0; shield = false; newHi = false;
-        bugClock = 0; commitClock = 0; powerClock = 0;
-        bugs = []; commits = []; powerups = []; particles = []; floaters = [];
-        player.x = W / 2 - player.w / 2;
-        player.y = H - 50;
-        setStatus('PLAYING');
-        scoreDisplay.textContent = '0';
-    }
-    function pause() {
-        if (state !== 'playing') return;
-        state = 'paused';
-        setStatus('PAUSED · SPACE TO RESUME');
-        for (const k in keys) keys[k] = false;
-    }
-    function resume() {
-        if (state !== 'paused') return;
-        state = 'playing';
-        setStatus('PLAYING');
-    }
-    function primaryAction() {
-        if (state === 'idle' || state === 'gameover') start();
-        else if (state === 'paused') resume();
-    }
-
-    function spawnBug() {
-        bugs.push({
-            x: Math.random() * (W - 16), y: -20, w: 16, h: 16,
-            speed: (Math.random() * 1.5 + 1) * difficulty,
-            wobble: Math.random() * Math.PI * 2,
-            wobbleSpeed: Math.random() * 0.05 + 0.02
-        });
-    }
-    function spawnCommit() {
-        commits.push({ x: Math.random() * (W - 12), y: -16, w: 12, h: 12, speed: (Math.random() + 0.8) * difficulty, glow: 0 });
-    }
-    function spawnPowerup() {
-        const type = (!shield && Math.random() < 0.5) ? 'shield' : 'coffee';
-        powerups.push({ type, x: Math.random() * (W - 16), y: -16, w: 16, h: 16, speed: 1.2, t: 0 });
-    }
-    function spawnParticles(x, y, color, count) {
-        for (let i = 0; i < count; i++) {
-            particles.push({
-                x, y,
-                vx: (Math.random() - 0.5) * 4, vy: (Math.random() - 0.5) * 4,
-                life: 30 + Math.random() * 20, maxLife: 50,
-                color, size: Math.random() * 3 + 1
-            });
-        }
-    }
-    function floater(text, color, big) {
-        floaters.push({ text, color, x: W / 2, y: big ? H / 2 - 30 : player.y - 16, life: big ? 110 : 60, maxLife: big ? 110 : 60, big: !!big });
-    }
-    const collides = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
-
-    function gameOver() {
-        state = 'gameover';
-        shakeTime = 15;
-        spawnParticles(player.x + player.w / 2, player.y + player.h / 2, PAL.bug, 20);
-        spawnParticles(player.x + player.w / 2, player.y + player.h / 2, PAL.engine, 10);
-        if (score > hiScore) {
-            hiScore = score;
-            newHi = score > 0;
-            store.set(HI_KEY, String(hiScore));
-        }
-        setStatus('GAME OVER · SPACE TO RETRY');
-    }
-
-    function onCommit() {
-        score++;
-        scoreDisplay.textContent = String(score);
-        if (score % 10 === 0) {
-            const v = 'v' + (score / 100).toFixed(1);
-            if (score === 100) {
-                floater('v1.0 SHIPPED!', PAL.score, true);
-                for (let i = 0; i < 6; i++) spawnParticles(Math.random() * W, Math.random() * H * 0.6, i % 2 ? PAL.shield : PAL.score, 12);
-            } else {
-                floater(v + ' SHIPPED', PAL.score, false);
-            }
-        }
-    }
-
-    /* ---- simulation (fixed step) ---- */
-    function update() {
-        for (const s of stars) {
-            s.y += s.speed; s.blink += 0.02;
-            if (s.y > H) { s.y = 0; s.x = Math.random() * W; }
-        }
-        for (let i = particles.length - 1; i >= 0; i--) {
-            const p = particles[i];
-            p.x += p.vx; p.y += p.vy;
-            if (--p.life <= 0) particles.splice(i, 1);
-        }
-        for (let i = floaters.length - 1; i >= 0; i--) {
-            const f = floaters[i];
-            f.y -= f.big ? 0.15 : 0.6;
-            if (--f.life <= 0) floaters.splice(i, 1);
-        }
-        if (shakeTime > 0) shakeTime--;
-        if (state !== 'playing') return;
-
-        frame++;
-        const ts = slowmo > 0 ? 0.45 : 1;
-        if (slowmo > 0) slowmo--;
-        difficulty = 1 + Math.floor(score / 10) * 0.15;
-
-        bugClock += ts; commitClock += ts; powerClock += ts;
-        const bugEvery = Math.max(15, 40 - Math.floor(score / 5) * 2);
-        if (bugClock >= bugEvery) { bugClock -= bugEvery; spawnBug(); }
-        if (commitClock >= 60) { commitClock -= 60; spawnCommit(); }
-        if (powerClock >= 540) { powerClock = 0; if (Math.random() < 0.6) spawnPowerup(); }
-
-        if (keys.ArrowLeft || keys.KeyA) player.x -= player.speed;
-        if (keys.ArrowRight || keys.KeyD) player.x += player.speed;
-        player.x = Math.max(0, Math.min(W - player.w, player.x));
-
-        for (let i = bugs.length - 1; i >= 0; i--) {
-            const b = bugs[i];
-            b.y += b.speed * ts;
-            b.wobble += b.wobbleSpeed * ts;
-            b.x += Math.sin(b.wobble) * 0.5 * ts;
-            if (b.y > H + 20) { bugs.splice(i, 1); continue; }
-            if (collides(player, b)) {
-                if (shield) {
-                    shield = false;
-                    bugs.splice(i, 1);
-                    shakeTime = 6;
-                    spawnParticles(b.x + 8, b.y + 8, PAL.shield, 16);
-                    floater('REVIEW CAUGHT IT', PAL.shield);
-                } else {
-                    gameOver();
-                    return;
-                }
-            }
-        }
-        for (let i = commits.length - 1; i >= 0; i--) {
-            const c = commits[i];
-            c.y += c.speed * ts;
-            if (c.y > H + 16) { commits.splice(i, 1); continue; }
-            if (collides(player, c)) {
-                spawnParticles(c.x + c.w / 2, c.y + c.h / 2, `rgba(${PAL.commit},1)`, 8);
-                commits.splice(i, 1);
-                onCommit();
-            }
-        }
-        for (let i = powerups.length - 1; i >= 0; i--) {
-            const p = powerups[i];
-            p.y += p.speed * ts;
-            p.t++;
-            if (p.y > H + 16) { powerups.splice(i, 1); continue; }
-            if (collides(player, p)) {
-                powerups.splice(i, 1);
-                if (p.type === 'coffee') {
-                    slowmo = 300;
-                    floater('COFFEE: SLOW-MO', PAL.coffee);
-                    spawnParticles(p.x + 8, p.y + 8, PAL.coffee, 12);
-                } else {
-                    shield = true;
-                    floater('CODE REVIEW: SHIELD', PAL.shield);
-                    spawnParticles(p.x + 8, p.y + 8, PAL.shield, 12);
-                }
-            }
-        }
-    }
-
-    /* ---- rendering ---- */
-    function drawPlayer() {
-        const px = Math.round(player.x), py = Math.round(player.y), p = PIXEL;
-        if (shield) {
-            ctx.strokeStyle = PAL.shield;
-            ctx.globalAlpha = 0.55 + Math.sin(frame * 0.15) * 0.25;
-            ctx.lineWidth = 2;
-            ctx.strokeRect(px - 6, py - 6, player.w + 12, player.h + 10);
-            ctx.globalAlpha = 1;
-        }
-        ctx.fillStyle = PAL.player;
-        ctx.fillRect(px + 2 * p, py, p, p);
-        ctx.fillRect(px + p, py + p, 3 * p, p);
-        ctx.fillRect(px, py + 2 * p, 5 * p, p);
-        ctx.fillRect(px, py + 3 * p, 5 * p, p);
-        ctx.fillStyle = frame % 4 < 2 ? PAL.engine : '#fff';
-        ctx.fillRect(px + p, py + 4 * p, p, p);
-        ctx.fillRect(px + 3 * p, py + 4 * p, p, p);
-    }
-    function drawBug(b) {
-        const px = Math.round(b.x), py = Math.round(b.y), p = PIXEL;
-        ctx.fillStyle = PAL.bug;
-        ctx.fillRect(px + p, py, 2 * p, p);
-        ctx.fillRect(px, py + p, 4 * p, p);
-        ctx.fillRect(px, py + 2 * p, 4 * p, p);
-        ctx.fillRect(px + p, py + 3 * p, 2 * p, p);
-        ctx.fillStyle = PAL.bugEye;
-        ctx.fillRect(px + p, py + p, p, p);
-        ctx.fillRect(px + 2 * p, py + p, p, p);
-        ctx.fillStyle = PAL.bugLeg;
-        const wiggle = Math.sin(b.wobble) > 0 ? p : 0;
-        ctx.fillRect(px - p, py + p + wiggle, p, p);
-        ctx.fillRect(px + 4 * p, py + p + (p - wiggle), p, p);
-    }
-    function drawCommit(c, glow) {
-        const px = Math.round(c.x), py = Math.round(c.y), p = PIXEL;
-        const alpha = 0.6 + Math.sin(glow) * 0.4;
-        ctx.fillStyle = `rgba(${PAL.commit}, ${alpha})`;
-        ctx.fillRect(px + p, py, p, p);
-        ctx.fillRect(px, py + p, 3 * p, p);
-        ctx.fillRect(px + p, py + 2 * p, p, p);
-    }
-    function drawPowerup(u) {
-        const px = Math.round(u.x), py = Math.round(u.y), p = PIXEL;
-        if (u.type === 'coffee') {
-            ctx.fillStyle = PAL.coffeeSteam;
-            const s = (u.t >> 4) % 2;
-            ctx.fillRect(px + p * (1 + s), py - p, p, p);
-            ctx.fillStyle = PAL.coffee;
-            ctx.fillRect(px, py, 3 * p, p);
-            ctx.fillRect(px, py + p, 3 * p, p);
-            ctx.fillRect(px + p * 0.5, py + 2 * p, 2 * p, p);
-            ctx.fillRect(px + 3 * p, py + p * 0.5, p, p);
-        } else {
-            ctx.fillStyle = PAL.shield;
-            ctx.globalAlpha = 0.7 + Math.sin(u.t * 0.15) * 0.3;
-            ctx.fillRect(px + p, py, 2 * p, p);
-            ctx.fillRect(px, py + p, 4 * p, p);
-            ctx.fillRect(px, py + 2 * p, 4 * p, p);
-            ctx.fillRect(px + p, py + 3 * p, 2 * p, p);
-            ctx.fillStyle = '#fff';
-            ctx.fillRect(px + p * 1.5, py + p * 1.5, p, p);
-            ctx.globalAlpha = 1;
-        }
-    }
-    function text(t, x, y, size, color, align) {
-        ctx.fillStyle = color;
-        ctx.font = size + 'px ' + FONT;
-        ctx.textAlign = align || 'center';
-        ctx.fillText(t, x, y);
-    }
-    const blink = (a, b) => (Math.floor(performance.now() / 500) % 2 === 0) ? a : b;
-
-    function draw() {
-        ctx.save();
-        if (shakeTime > 0) ctx.translate((Math.random() - 0.5) * shakeTime, (Math.random() - 0.5) * shakeTime);
-        ctx.fillStyle = PAL.bg;
-        ctx.fillRect(-20, -20, W + 40, H + 40);
-
-        for (const s of stars) {
-            ctx.fillStyle = `rgba(${PAL.star},${0.3 + Math.sin(s.blink) * 0.2})`;
-            ctx.fillRect(Math.round(s.x), Math.round(s.y), Math.ceil(s.s), Math.ceil(s.s));
-        }
-
-        const now = performance.now() * 0.003;
-        if (state === 'idle') {
-            text('BUG CRUSHER', W / 2, H / 2 - 50, 20, PAL.title);
-            text('COLLECT COMMITS · DODGE BUGS', W / 2, H / 2 - 14, 8, PAL.sub);
-            text(blink('PRESS SPACE TO START', ''), W / 2, H / 2 + 22, 8, PAL.prompt);
-            drawBug({ x: W / 2 - 110, y: H / 2 + 52, wobble: now });
-            drawCommit({ x: W / 2 - 40, y: H / 2 + 54 }, now);
-            const tick = Math.floor(performance.now() / 16.67);
-            drawPowerup({ type: 'coffee', x: W / 2 + 20, y: H / 2 + 54, t: tick });
-            drawPowerup({ type: 'shield', x: W / 2 + 90, y: H / 2 + 52, t: tick });
-            text('BUG', W / 2 - 102, H / 2 + 92, 6, '#a1a1aa');
-            text('COMMIT', W / 2 - 34, H / 2 + 92, 6, '#a1a1aa');
-            text('COFFEE', W / 2 + 28, H / 2 + 92, 6, '#a1a1aa');
-            text('REVIEW', W / 2 + 98, H / 2 + 92, 6, '#a1a1aa');
-            if (hiScore > 0) text('HI: ' + hiScore, W / 2, H - 24, 8, PAL.hi);
-        } else {
-            for (const c of commits) { c.glow = (c.glow + 0.05) % (Math.PI * 2); drawCommit(c, c.glow); }
-            for (const u of powerups) drawPowerup(u);
-            for (const b of bugs) drawBug(b);
-            if (state !== 'gameover') drawPlayer();
-            for (const p of particles) {
-                ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
-                ctx.fillStyle = p.color;
-                ctx.fillRect(Math.round(p.x), Math.round(p.y), Math.ceil(p.size), Math.ceil(p.size));
-            }
-            ctx.globalAlpha = 1;
-            for (const f of floaters) {
-                ctx.globalAlpha = Math.min(1, f.life / 20);
-                text(f.text, f.x, f.y, f.big ? 16 : 8, f.color);
-            }
-            ctx.globalAlpha = 1;
-
-            if (slowmo > 0) {
-                ctx.fillStyle = 'rgba(245, 158, 11, 0.06)';
-                ctx.fillRect(0, 0, W, H);
-                ctx.fillStyle = PAL.coffee;
-                ctx.fillRect(W / 2 - 50, 30, 100 * (slowmo / 300), 3);
-            }
-
-            text('SCORE: ' + score, 10, 20, 8, PAL.score, 'left');
-            text('HI: ' + hiScore, W - 10, 20, 8, PAL.hi, 'right');
-            text('v' + (score / 100).toFixed(1), W / 2, 20, 8, '#71717a');
-
-            if (state === 'paused') {
-                ctx.fillStyle = 'rgba(10,10,18,0.6)';
-                ctx.fillRect(0, 0, W, H);
-                text('PAUSED', W / 2, H / 2 - 6, 16, PAL.prompt);
-                text(blink('PRESS SPACE TO RESUME', ''), W / 2, H / 2 + 28, 7, '#a1a1aa');
-            }
-            if (state === 'gameover') {
-                ctx.fillStyle = 'rgba(10,10,18,0.7)';
-                ctx.fillRect(0, 0, W, H);
-                text('GAME OVER', W / 2, H / 2 - 30, 16, PAL.gameOver);
-                text('SCORE: ' + score + '  ·  v' + (score / 100).toFixed(1), W / 2, H / 2 + 5, 10, PAL.sub);
-                if (newHi) text(blink('NEW HIGH SCORE!', ''), W / 2, H / 2 + 30, 8, PAL.hi);
-                text(blink('PRESS SPACE TO RETRY', '') , W / 2, H / 2 + 60, 7, PAL.prompt);
-            }
-        }
-        ctx.restore();
-    }
-
-    /* ---- loop: fixed timestep, only runs while the game is on screen ---- */
-    let onScreen = false, focusable = false, pendingStart = false, rafId = 0, last = 0, acc = 0;
-    function loop(now) {
-        acc += Math.min(250, now - last);
-        last = now;
-        while (acc >= STEP) { update(); acc -= STEP; }
-        draw();
-        rafId = requestAnimationFrame(loop);
-    }
-    function run() {
-        if (rafId || !onScreen || document.hidden) return;
-        last = performance.now(); acc = 0;
-        rafId = requestAnimationFrame(loop);
-    }
-    function halt() { cancelAnimationFrame(rafId); rafId = 0; }
-
-    new IntersectionObserver((entries) => {
-        const e = entries[0];
-        onScreen = e.isIntersecting;
-        focusable = e.intersectionRatio >= 0.5;
-        if (onScreen) run(); else { pause(); halt(); }
-        if (focusable && pendingStart) { pendingStart = false; start(); }
-    }, { threshold: [0, 0.5] }).observe(canvas);
-    document.addEventListener('visibilitychange', () => {
-        if (document.hidden) { pause(); halt(); } else run();
-    });
-
-    // Arcade font is only fetched when the game gets close to the viewport.
-    new IntersectionObserver((entries, obs) => {
-        if (!entries[0].isIntersecting) return;
-        obs.disconnect();
-        const l = document.createElement('link');
-        l.rel = 'stylesheet';
-        l.href = 'https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap';
-        document.head.appendChild(l);
-    }, { rootMargin: '800px 0px' }).observe(section);
-
-    /* ---- input ---- */
-    const GAME_KEYS = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'KeyA', 'KeyD'];
-    document.addEventListener('keydown', (e) => {
-        if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
-        if (isTypingTarget(realTarget(e))) return;
-        if (!focusable) return;
-        if (e.code === 'Space') {
-            e.preventDefault();
-            primaryAction();
-            return;
-        }
-        if (e.code === 'KeyP') {
-            if (state === 'playing') pause(); else if (state === 'paused') resume();
-            return;
-        }
-        if (state === 'playing' && GAME_KEYS.includes(e.code)) {
-            e.preventDefault();               // don't scroll the page while steering
-            keys[e.code] = true;
-        }
-    });
-    document.addEventListener('keyup', (e) => { keys[e.code] = false; });
-    window.addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
-
-    const toCanvasX = (clientX) => {
-        const rect = canvas.getBoundingClientRect();
-        return (clientX - rect.left) * (W / rect.width);
-    };
-    let dragging = false;
-    canvas.addEventListener('touchstart', (e) => {
-        e.preventDefault();
-        if (state !== 'playing') { primaryAction(); return; }
-        dragging = true;
-    }, { passive: false });
-    canvas.addEventListener('touchmove', (e) => {
-        e.preventDefault();
-        if (!dragging || state !== 'playing') return;
-        player.x = Math.max(0, Math.min(W - player.w, toCanvasX(e.touches[0].clientX) - player.w / 2));
-    }, { passive: false });
-    canvas.addEventListener('touchend', () => { dragging = false; });
-    canvas.addEventListener('click', () => { if (state !== 'playing') primaryAction(); });
-
-    function resizeCanvas() {
-        const maxW = Math.min(600, canvas.parentElement.parentElement.offsetWidth - 4);
-        canvas.style.width = maxW + 'px';
-        canvas.style.height = (maxW * H / W) + 'px';
-    }
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
-    draw();
-
-    return {
-        start() { start(); },
-        // Start as soon as the canvas is actually on screen (e.g. after a smooth scroll).
-        startWhenVisible() { if (focusable) start(); else pendingStart = true; },
-        get state() { return state; },
-        get hiScore() { return hiScore; }
-    };
-})();
-
-/* ====================================================
    MANAGING ROK  (3D game, loaded on demand from hire-rok.js)
 ==================================================== */
 const Arcade = (function() {
@@ -1696,8 +1172,6 @@ const Arcade = (function() {
     const btn = document.getElementById('mr-play');
     const poster = document.getElementById('mr-poster');
     const note = document.getElementById('mr-note');
-    const panels = { mr: document.getElementById('panel-mr'), bc: document.getElementById('panel-bc') };
-    const tabs = document.querySelectorAll('.game-tabs button');
     let api = null, loading = null;
 
     const load = (src, integrity) => new Promise((resolve, reject) => {
@@ -1707,30 +1181,22 @@ const Arcade = (function() {
         s.onload = resolve; s.onerror = reject;
         document.head.appendChild(s);
     });
-    function show(which) {
-        tabs.forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.game === which)));
-        panels.mr.hidden = which !== 'mr';
-        panels.bc.hidden = which !== 'bc';
-        window.dispatchEvent(new Event('resize'));
-    }
     function play() {
-        show('mr');
         if (api) { api.start(); return Promise.resolve(); }
         if (loading) return loading;
         btn.disabled = true; btn.textContent = 'Loading…'; note.textContent = '';
         loading = load(THREE_SRC, THREE_SRI)
-            .then(() => load('hire-rok.js?v=1'))
+            .then(() => load('hire-rok.js?v=2'))
             .then(() => { api = window.HireRok.mount(root); poster.hidden = true; api.start(); })
             .catch(() => {
                 loading = null;
                 btn.disabled = false; btn.textContent = 'Play';
-                note.textContent = 'The 3D game could not start in this browser. Bug Crusher still works.';
+                note.textContent = 'The game could not start in this browser.';
             });
         return loading;
     }
     btn.addEventListener('click', play);
-    tabs.forEach((t) => t.addEventListener('click', () => show(t.dataset.game)));
-    return { play, show, get best() { return api ? api.best : parseInt(store.get('managingrok.hi') || '0', 10) || 0; } };
+    return { play, get best() { return api ? api.best : parseInt(store.get('managingrok.hi') || '0', 10) || 0; } };
 })();
 
 /* ====================================================
@@ -1957,7 +1423,7 @@ const Swarm = (function() {
         whoami: ['who is this guy', () => html('<span class="t-b">Rok Knez</span>. CTO, engineer, founder of Auctoritas. Ships the products other teams only roadmap.')],
         neofetch: ['system info', neofetch],
         ls: ['list files', (args) => {
-            if (args[0] && args[0].replace(/\/$/, '') === 'games') { html('<span class="t-g">managing-rok</span>  <span class="t-g">bug-crusher</span>  <span class="t-dim">(play, or play classic)</span>'); return; }
+            if (args[0] && args[0].replace(/\/$/, '') === 'games') { html('<span class="t-g">managing-rok</span>'); return; }
             html(Object.keys(FILES).join('  ') + '  <span class="t-p">games/</span>');
         }],
         cat: ['print a file', (args) => {
@@ -1969,15 +1435,13 @@ const Swarm = (function() {
         work: ['what I take on', () => html(FILES['work.txt'])],
         stack: ['how I choose tools', () => html(FILES['stack.txt'])],
         contact: ['how to reach me', () => html(FILES['contact.txt'])],
-        play: ['launch a game', (args) => {
-            const classic = args[0] === 'classic' || args[0] === 'bug-crusher';
-            if (classic ? !Game : !Arcade) return;
-            html('<span class="t-g">▶</span> Launching ' + (classic ? 'Bug Crusher' : 'Managing Rok') + '…');
+        play: ['launch Managing Rok', () => {
+            if (!Arcade) return;
+            html('<span class="t-g">▶</span> Launching Managing Rok…');
             setTimeout(() => {
                 close();
-                if (classic) Arcade && Arcade.show('bc');
                 document.getElementById('game').scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'center' });
-                if (classic) Game.startWhenVisible(); else Arcade.play();
+                Arcade.play();
             }, 350);
         }],
         bugs: ['release the bugs', () => {
@@ -2027,7 +1491,7 @@ const Swarm = (function() {
         ping: [null, () => line('pong. rok@auctoritas.si responds within a business day.')],
         make: [null, (args) => line(args[0] === 'coffee' ? 'make: *** No rule to make target \'coffee\'. Try `coffee`.' : 'make: Nothing to be done for \'all\'.')],
         konami: [null, () => line('↑ ↑ ↓ ↓ ← → ← → B A. Close this first.')],
-        score: [null, () => line(Game ? `Bug Crusher high score: ${Game.hiScore}. Managing Rok best: ${Arcade ? Arcade.best : 0} bugs.` : 'No game here.')]
+        score: [null, () => line(Arcade ? `Managing Rok best: ${Arcade.best} bugs fixed.` : 'No game here.')]
     };
     const NAMES = Object.keys(COMMANDS);
 

@@ -246,7 +246,7 @@ function mount(root) {
         g.scale.setScalar(base);
         g.position.set(x, 0, z);
         scene.add(g);
-        const speed = (0.95 + 0.12 * (S.sprint - 1)) * (kind === 'legacy' ? 0.6 : 1) * (small ? 1.35 : 1);
+        const speed = (0.85 + 0.1 * (S.sprint - 1)) * (kind === 'legacy' ? 0.6 : 1) * (small ? 1.35 : 1);
         const b = { g, legs, ring, kind, small: !!small, base, speed, hp: kind === 'legacy' ? 2 : 1, ph: rand(0, 6), dead: false, deadT: 0, queued: false, claimed: false };
         bugs.push(b);
         return b;
@@ -415,7 +415,7 @@ function mount(root) {
     const hit = new T.Vector3();
     function tap(x, z) {
         if (mode !== 'play') return;
-        let best = null, bd = coarse ? 1.7 : 1.25;
+        let best = null, bd = coarse ? 2.3 : 1.9;
         bugs.forEach((b) => {
             if (b.dead || b.queued) return;
             const d = Math.hypot(b.g.position.x - x, b.g.position.z - z);
@@ -462,16 +462,21 @@ function mount(root) {
         }
         if (rok.state === 'stomp') {
             rok.timer -= dt;
-            const k = 1 - Math.max(0, rok.timer) / 0.32;
+            const k = 1 - Math.max(0, rok.timer) / 0.24;
             g.position.y = Math.sin(k * Math.PI) * 0.7;
             rok.arms[0].rotation.z = -1.1; rok.arms[1].rotation.z = 1.1;
             if (rok.timer <= 0) {
                 const b = rok.target;
                 rok.state = 'idle';
+                bugs.forEach((o) => {
+                    if (o !== b && !o.dead && Math.hypot(o.g.position.x - g.position.x, o.g.position.z - g.position.z) < 1.0) {
+                        o.hp--; if (o.hp <= 0) killBug(o);
+                    }
+                });
                 if (b && !b.dead) {
                     b.hp--;
                     if (b.hp <= 0) { killBug(b); if (Math.random() < 0.3) say(pick(QUIPS.kill), 1.4); }
-                    else { rok.state = 'stomp'; rok.timer = 0.32; }
+                    else { rok.state = 'stomp'; rok.timer = 0.24; }
                 }
             }
             return;
@@ -486,7 +491,7 @@ function mount(root) {
         }
         while (queue[0] && queue[0].bug && queue[0].bug.dead) queue.shift();
         const task = queue[0];
-        const speed = S.energy <= 0 ? 1.9 : S.energy < 25 ? 3.0 : 4.2;
+        const speed = S.energy <= 0 ? 1.9 : S.energy < 25 ? 3.6 : 5.2;
         let tx, tz, kind = null;
         if (rok.goMeeting) { tx = MEETING.x; tz = MEETING.z; kind = 'meeting'; }
         else if (task && task.coffee) { tx = COFFEE.x; tz = COFFEE.z; kind = 'coffee'; }
@@ -504,9 +509,9 @@ function mount(root) {
         const before = S.energy;
         S.energy = Math.max(0, S.energy - (3.1 / S.coffeeMul) * dt);
         if (before >= 25 && S.energy < 25) say(pick(QUIPS.tired));
-        if (kind === 'bug' && left < 0.55) {
+        if (kind === 'bug' && left < 0.9) {
             queue.shift();
-            rok.state = 'stomp'; rok.timer = 0.32; rok.target = task.bug;
+            rok.state = 'stomp'; rok.timer = 0.24; rok.target = task.bug;
         } else if (kind === 'coffee' && left < 0.05) {
             queue.shift();
             rok.state = 'brew'; rok.timer = 1.5; g.rotation.y = Math.PI;
