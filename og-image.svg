@@ -1,29 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <defs>
-    <radialGradient id="glow" cx="0.85" cy="0.1" r="0.75">
-      <stop offset="0" stop-color="#a78bfa" stop-opacity="0.22"/>
-      <stop offset="1" stop-color="#a78bfa" stop-opacity="0"/>
-    </radialGradient>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.035"/>
-    </pattern>
-  </defs>
-  <rect width="1200" height="630" fill="#0a0a0a"/>
-  <rect width="1200" height="630" fill="url(#grid)"/>
-  <rect width="1200" height="630" fill="url(#glow)"/>
-  <g transform="translate(96 92)" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M8 76 L44 8 L80 76" stroke="#ededed"/>
-    <path d="M23 54 L65 54" stroke="#a78bfa"/>
+  <rect width="1200" height="630" fill="#35177f"/>
+  <g transform="translate(96 84)">
+    <rect width="84" height="84" rx="13" fill="#fff"/>
+    <path fill="none" stroke="#122c68" stroke-width="9" stroke-linecap="square" d="M21 66 L42 18 L63 66 M30 50 L54 50"/>
   </g>
-  <g font-family="Inter, -apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif">
-    <text x="96" y="268" font-size="22" letter-spacing="5" fill="#a78bfa" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace">AUCTORITAS · SOFTWARE, AI, CTO</text>
-    <text x="92" y="372" font-size="104" font-weight="700" letter-spacing="-3" fill="#ededed">Rok Knez</text>
-    <text x="96" y="436" font-size="34" fill="#a1a1aa">Hands-on CTO and senior engineer. 20+ years shipping</text>
-    <text x="96" y="480" font-size="34" fill="#a1a1aa">software, AI products, and engineering teams.</text>
-  </g>
-  <line x1="96" y1="534" x2="1104" y2="534" stroke="#232328"/>
-  <g font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="22" fill="#71717a">
-    <text x="96" y="574">auctoritas.si</text>
-    <text x="1104" y="574" text-anchor="end">CTO @ HeyRosie · ex-CTO CartHook</text>
+  <g font-family="'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif" fill="#fff">
+    <text x="92" y="350" font-size="124" font-weight="800" letter-spacing="-4">Rok Knez</text>
+    <text x="96" y="422" font-size="35" fill="#d9cffa">Hands-on CTO with 20+ years in software, now building</text>
+    <text x="96" y="468" font-size="35" fill="#d9cffa">voice AI, AI agents and the teams that run them.</text>
+    <text x="96" y="560" font-size="26" font-weight="600">knez.io</text>
+    <text x="1104" y="560" font-size="26" text-anchor="end" fill="#d9cffa">Founder of Auctoritas</text>
   </g>
 </svg>
