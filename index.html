@@ -201,14 +201,14 @@
         .brand-mark .accent { color: var(--purple); }
         .nav-actions { display: flex; align-items: center; gap: 0.25rem; }
         .nav-actions a {
-            font-size: 0.9375rem;
-            font-weight: 500;
-            color: var(--muted-foreground);
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--foreground);
             padding: 0.6rem 0.8rem;
             border-radius: 0.5rem;
             transition: color 0.15s;
         }
-        .nav-actions a:hover { color: var(--foreground); }
+        @media (hover: hover) and (pointer: fine) { .nav-actions a:hover { color: var(--purple); } }
         .nav-toggle { display: none; }
         .nav-toggle, .theme-toggle {
             background: none;
@@ -472,6 +472,89 @@
             border: 1px solid var(--border);
             border-radius: 4px;
             color: var(--foreground);
+        }
+        .game-tabs { display: inline-flex; gap: 0.25rem; padding: 0.25rem; background: var(--secondary); border-radius: 999px; margin-bottom: 1.75rem; }
+        .game-tabs button {
+            min-height: 44px; padding: 0 1.1rem; border: 0; border-radius: 999px; background: none;
+            font: inherit; font-size: 0.9375rem; font-weight: 600; color: var(--muted-foreground); cursor: pointer;
+        }
+        .game-tabs button[aria-pressed="true"] { background: var(--background); color: var(--foreground); box-shadow: 0 1px 2px rgba(23, 20, 31, 0.16); }
+        .mr {
+            position: relative; width: min(100%, 860px); margin-inline: auto; aspect-ratio: 16 / 10;
+            border-radius: 0.75rem; overflow: hidden; background: #15111f; color: #f4f2fa; text-align: left;
+            box-shadow: 0 1px 2px rgba(23, 20, 31, 0.12), 0 18px 40px -18px rgba(23, 20, 31, 0.45);
+            -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
+        }
+        html.dark .mr { box-shadow: 0 0 0 1px var(--border); }
+        .mr.mr-hit { box-shadow: inset 0 0 0 4px #f87171, 0 18px 40px -18px rgba(23, 20, 31, 0.45); }
+        .mr [hidden] { display: none !important; }
+        .mr-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: pointer; }
+        .mr-hud {
+            position: absolute; inset: 0 0 auto 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem;
+            padding: 0.5rem 0.85rem 1.25rem; background: linear-gradient(#15111f 55%, rgba(21, 17, 31, 0)); pointer-events: none;
+        }
+        .mr-stat {
+            display: grid; grid-template-columns: 1fr auto; align-content: center; align-items: baseline; gap: 0.2rem 0.4rem;
+            min-height: 44px; padding: 0; border: 0; background: none; font: inherit; font-size: 0.8125rem; color: #bdb4d6; text-align: left;
+        }
+        .mr-stat b { color: #fff; font-weight: 700; }
+        .mr-coffee { pointer-events: auto; cursor: pointer; }
+        .mr-coffee.mr-low span { color: #fbbf24; font-weight: 700; }
+        .mr-bar { grid-column: 1 / -1; display: block; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.16); overflow: hidden; }
+        .mr-bar i { display: block; height: 100%; background: #a78bfa; transform-origin: left; }
+        .mr-agents { grid-column: 1 / -1; font-style: normal; font-size: 0.75rem; color: #c4b5fd; min-height: 4px; line-height: 1; }
+        .mr-bubble {
+            position: absolute; transform: translate(-50%, -100%); padding: 0.3rem 0.6rem; border-radius: 0.6rem;
+            background: #fff; color: #17141f; font-size: 0.8125rem; font-weight: 600; white-space: nowrap; pointer-events: none;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+        }
+        .mr-invite {
+            position: absolute; left: 50%; bottom: 0.75rem; transform: translateX(-50%); width: min(calc(100% - 1.5rem), 24rem);
+            padding: 0.75rem 0.85rem 0.85rem; border-radius: 0.75rem; background: #fff; color: #17141f; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+        }
+        .mr-invite-from { font-size: 0.8125rem; color: #5d586b; }
+        .mr-invite-title { font-weight: 700; line-height: 1.25; margin-top: 0.1rem; }
+        .mr-invite-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin: 0.6rem 0; }
+        .mr-invite-actions button {
+            min-height: 44px; border-radius: 0.5rem; border: 1px solid #d6d0e6; background: #fff; color: #17141f;
+            font: inherit; font-size: 0.9375rem; font-weight: 600; cursor: pointer;
+        }
+        .mr-invite-actions button:first-child { background: #35177f; border-color: #35177f; color: #fff; }
+        .mr-invite-actions button:disabled { background: #ece9f3; border-color: #ece9f3; color: #7c768c; cursor: default; }
+        .mr-invite .mr-bar { background: #ece9f3; }
+        .mr-invite .mr-bar i { background: #dc2626; }
+        .mr-overlay {
+            position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 0.75rem;
+            padding: clamp(1.25rem, 5vw, 3rem); background: rgba(21, 17, 31, 0.9); overflow-y: auto;
+        }
+        .mr-overlay h3 { font-size: clamp(1.6rem, 1.1rem + 2.4vw, 2.5rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; color: #fff; }
+        .mr-overlay p { color: #cfc8e4; max-width: 46ch; line-height: 1.5; }
+        .mr-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; margin-top: 0.5rem; }
+        .mr-btn {
+            min-height: 48px; padding: 0 1.4rem; border: 0; border-radius: 0.6rem; background: #fff; color: #17141f;
+            font: inherit; font-weight: 700; cursor: pointer; transition: transform 0.12s var(--ease-out);
+        }
+        .mr-btn:active, .mr-perk:active { transform: scale(0.97); }
+        .mr-btn:disabled { opacity: 0.7; cursor: default; }
+        .mr-link { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; min-height: 44px; display: inline-flex; align-items: center; }
+        .mr-perks { display: grid; gap: 0.5rem; max-width: 30rem; }
+        .mr-perk {
+            display: grid; gap: 0.1rem; min-height: 52px; padding: 0.6rem 0.9rem; border-radius: 0.6rem; text-align: left;
+            border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.06); color: #fff; font: inherit; cursor: pointer;
+            transition: transform 0.12s var(--ease-out), background-color 0.15s;
+        }
+        .mr-perk span { color: #cfc8e4; font-size: 0.875rem; }
+        @media (hover: hover) and (pointer: fine) { .mr-perk:hover { background: rgba(255, 255, 255, 0.14); } }
+        .mr button:focus-visible, .mr a:focus-visible { outline: 2px solid #fbbf24; outline-offset: 2px; }
+        .mr-poster { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: clamp(1rem, 4vw, 2.5rem); background: #15111f; }
+        .mr-poster > div { display: grid; gap: 0.75rem; justify-items: start; }
+        .mr-face { width: clamp(84px, 20vw, 190px); height: auto; }
+        .mr-note { font-size: 0.875rem; color: #fbbf24; }
+        @media (max-width: 640px) {
+            .mr { aspect-ratio: 1 / 1.34; }
+            .mr-hud { gap: 0.5rem; padding-inline: 0.6rem; }
+            .mr-stat { font-size: 0.75rem; }
+            .mr-poster { grid-template-columns: 1fr; align-content: center; }
         }
         .game-h2 {
             font-size: clamp(1.6rem, 1.1rem + 1.8vw, 2.25rem);
@@ -887,20 +970,20 @@
 <section class="block tint" data-reveal>
     <div class="wrap split">
         <header class="block-head">
-            <h2 class="block-title">Stack.</h2>
-            <p class="block-lead">Language-agnostic, tool-obsessed. I pick what fits the problem, not what&rsquo;s trending.</p>
+            <h2 class="block-title">Technology-independent.</h2>
+            <p class="block-lead">I pick what fits the problem, not what&rsquo;s trending, and I work in whatever your team already runs. These are examples from recent work, not limits.</p>
         </header>
         <dl class="stack">
             <div>
-                <dt>AI</dt>
+                <dt>Recent AI work</dt>
                 <dd>LLM applications, voice AI and telephony, agents, MCP servers, RAG, AI coding agents</dd>
             </div>
             <div>
-                <dt>Languages and frameworks</dt>
+                <dt>Recent languages and frameworks</dt>
                 <dd>TypeScript, Node.js, Python, React, Flutter, Laravel and PHP</dd>
             </div>
             <div>
-                <dt>Data and infrastructure</dt>
+                <dt>Recent data and infrastructure</dt>
                 <dd>PostgreSQL, Redis, AWS, GCP, Terraform, Docker, CI/CD</dd>
             </div>
         </dl>
@@ -910,7 +993,46 @@
 <!-- GAME (Easter egg) -->
 <section class="game-section container" id="game" data-reveal>
     <div class="game-wrapper">
-        <span class="game-tag">An easter egg</span>
+        <div class="game-tabs" role="group" aria-label="Choose a game">
+            <button type="button" aria-pressed="true" data-game="mr">Managing Rok</button>
+            <button type="button" aria-pressed="false" data-game="bc">Bug Crusher</button>
+        </div>
+        <div id="panel-mr">
+        <h2 class="game-h2">Managing Rok</h2>
+        <p class="game-desc intro">
+            You hired him. Now keep him fed with tickets and coffee, and out of meetings, for five sprints.
+        </p>
+        <div class="mr" id="mr">
+            <div class="mr-overlay mr-poster" id="mr-poster">
+                <svg class="mr-face" viewBox="0 0 120 130" aria-hidden="true">
+                    <rect x="22" y="96" width="76" height="34" rx="6" fill="#4a22b0"/>
+                    <rect x="30" y="26" width="60" height="62" rx="8" fill="#e9b998"/>
+                    <rect x="24" y="12" width="72" height="26" rx="8" fill="#5a3a22"/>
+                    <rect x="24" y="30" width="9" height="30" fill="#74401f"/>
+                    <rect x="87" y="30" width="9" height="30" fill="#74401f"/>
+                    <path d="M26 58h68v26a12 12 0 0 1-12 12H38a12 12 0 0 1-12-12z" fill="#9a4526"/>
+                    <rect x="42" y="58" width="36" height="9" rx="3" fill="#e9b998"/>
+                    <rect x="42" y="65" width="36" height="6" rx="3" fill="#8a3c20"/>
+                    <rect x="50" y="76" width="20" height="4" rx="2" fill="#d98a7a"/>
+                    <rect x="43" y="46" width="8" height="9" rx="2" fill="#1b1622"/>
+                    <rect x="69" y="46" width="8" height="9" rx="2" fill="#1b1622"/>
+                    <rect x="40" y="39" width="14" height="4" rx="2" fill="#5a3a22"/>
+                    <rect x="66" y="39" width="14" height="4" rx="2" fill="#5a3a22"/>
+                </svg>
+                <div>
+                    <h3>Bugs are heading for production.</h3>
+                    <p>Tap a bug to assign it. Send him for coffee before he slows down. Decline the meetings you can.</p>
+                    <button type="button" class="mr-btn" id="mr-play">Play</button>
+                    <p class="mr-note" id="mr-note" role="status"></p>
+                </div>
+            </div>
+        </div>
+        <p class="game-desc">
+            <span class="hint-keys">Click a bug to assign it &nbsp;&nbsp; <kbd>C</kbd> Coffee &nbsp;&nbsp; <kbd>D</kbd> Decline &nbsp;&nbsp; <kbd>A</kbd> Accept &nbsp;&nbsp; <kbd>P</kbd> Pause</span>
+            <span class="hint-touch">Tap bugs to assign them, tap Coffee when he tires</span>
+        </p>
+        </div>
+        <div id="panel-bc" hidden>
         <h2 class="game-h2">Bug Crusher</h2>
         <p class="game-desc intro">
             Collect <span style="color:var(--green); font-weight:600;">commits</span>, dodge <span style="color:var(--red); font-weight:600;">bugs</span>, grab <span style="color:var(--amber); font-weight:600;">coffee</span> for slow-mo and a <span style="color:var(--purple); font-weight:600;">code review</span> to survive one hit. Ship v1.0 if you can.
@@ -926,6 +1048,7 @@
             <span class="hint-keys"><kbd>&#8592;</kbd> <kbd>&#8594;</kbd> Move &nbsp;&nbsp; <kbd>SPACE</kbd> Start / Restart &nbsp;&nbsp; <kbd>P</kbd> Pause</span>
             <span class="hint-touch">Tap to start, drag to move</span>
         </p>
+        </div>
     </div>
 </section>
 
@@ -1563,6 +1686,54 @@ const Game = (function() {
 })();
 
 /* ====================================================
+   MANAGING ROK  (3D game, loaded on demand from hire-rok.js)
+==================================================== */
+const Arcade = (function() {
+    const root = document.getElementById('mr');
+    if (!root) return null;
+    const THREE_SRC = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+    const THREE_SRI = 'sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu';
+    const btn = document.getElementById('mr-play');
+    const poster = document.getElementById('mr-poster');
+    const note = document.getElementById('mr-note');
+    const panels = { mr: document.getElementById('panel-mr'), bc: document.getElementById('panel-bc') };
+    const tabs = document.querySelectorAll('.game-tabs button');
+    let api = null, loading = null;
+
+    const load = (src, integrity) => new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = src;
+        if (integrity) { s.integrity = integrity; s.crossOrigin = 'anonymous'; }
+        s.onload = resolve; s.onerror = reject;
+        document.head.appendChild(s);
+    });
+    function show(which) {
+        tabs.forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.game === which)));
+        panels.mr.hidden = which !== 'mr';
+        panels.bc.hidden = which !== 'bc';
+        window.dispatchEvent(new Event('resize'));
+    }
+    function play() {
+        show('mr');
+        if (api) { api.start(); return Promise.resolve(); }
+        if (loading) return loading;
+        btn.disabled = true; btn.textContent = 'Loading…'; note.textContent = '';
+        loading = load(THREE_SRC, THREE_SRI)
+            .then(() => load('hire-rok.js?v=1'))
+            .then(() => { api = window.HireRok.mount(root); poster.hidden = true; api.start(); })
+            .catch(() => {
+                loading = null;
+                btn.disabled = false; btn.textContent = 'Play';
+                note.textContent = 'The 3D game could not start in this browser. Bug Crusher still works.';
+            });
+        return loading;
+    }
+    btn.addEventListener('click', play);
+    tabs.forEach((t) => t.addEventListener('click', () => show(t.dataset.game)));
+    return { play, show, get best() { return api ? api.best : parseInt(store.get('managingrok.hi') || '0', 10) || 0; } };
+})();
+
+/* ====================================================
    BUG SWARM  (↑ ↑ ↓ ↓ ← → ← → B A, or `bugs` in the terminal)
 ==================================================== */
 const Swarm = (function() {
@@ -1734,10 +1905,9 @@ const Swarm = (function() {
             '<span class="t-a">●</span> Architecture &amp; CTO     reviews, due diligence, AI adoption, fractional CTO\n\n' +
             '<span class="t-dim">All hands-on, all senior. A few engagements at a time.</span>',
         'stack.txt':
-            'AI/LLMs  Voice AI  Agents  MCP  RAG  AI coding agents\n' +
-            'TypeScript  Node.js  Python  React  Flutter  PostgreSQL  Redis\n' +
-            'AWS  GCP  Terraform  Docker  CI/CD  Laravel/PHP\n\n' +
-            '<span class="t-dim">Language-agnostic, tool-obsessed.</span>',
+            'Technology-independent. I pick what fits the problem\n' +
+            'and work in whatever your team already runs.\n\n' +
+            '<span class="t-dim">Twenty years means most stacks have come up at least once.</span>',
         'contact.txt':
             'email     <a href="mailto:rok@auctoritas.si">rok@auctoritas.si</a>\n' +
             'github    <a href="https://github.com/zenkkor" target="_blank" rel="noopener">github.com/zenkkor</a>\n' +
@@ -1769,8 +1939,7 @@ const Swarm = (function() {
             row('Shell', 'rok.sh 1.0'),
             row('Role', 'CTO @ HeyRosie'),
             row('Past', 'CTO @ CartHook (acq.), Head of Eng @ Rally'),
-            row('AI', 'voice, agents, MCP, RAG'),
-            row('Stack', 'TS · Python · PHP · Flutter · AWS'),
+            row('Stack', 'technology-independent'),
             row('Location', 'Slovenia (remote-friendly)'),
             row('Status', '<span class="t-g">selectively available</span>'),
             '',
@@ -1788,7 +1957,7 @@ const Swarm = (function() {
         whoami: ['who is this guy', () => html('<span class="t-b">Rok Knez</span>. CTO, engineer, founder of Auctoritas. Ships the products other teams only roadmap.')],
         neofetch: ['system info', neofetch],
         ls: ['list files', (args) => {
-            if (args[0] && args[0].replace(/\/$/, '') === 'games') { html('<span class="t-g">bug-crusher</span>'); return; }
+            if (args[0] && args[0].replace(/\/$/, '') === 'games') { html('<span class="t-g">managing-rok</span>  <span class="t-g">bug-crusher</span>  <span class="t-dim">(play, or play classic)</span>'); return; }
             html(Object.keys(FILES).join('  ') + '  <span class="t-p">games/</span>');
         }],
         cat: ['print a file', (args) => {
@@ -1798,15 +1967,17 @@ const Swarm = (function() {
         }],
         about: ['short bio', () => html(FILES['about.txt'])],
         work: ['what I take on', () => html(FILES['work.txt'])],
-        stack: ['tools I use', () => html(FILES['stack.txt'])],
+        stack: ['how I choose tools', () => html(FILES['stack.txt'])],
         contact: ['how to reach me', () => html(FILES['contact.txt'])],
-        play: ['launch Bug Crusher', () => {
-            if (!Game) return;
-            html('<span class="t-g">▶</span> Launching Bug Crusher…');
+        play: ['launch a game', (args) => {
+            const classic = args[0] === 'classic' || args[0] === 'bug-crusher';
+            if (classic ? !Game : !Arcade) return;
+            html('<span class="t-g">▶</span> Launching ' + (classic ? 'Bug Crusher' : 'Managing Rok') + '…');
             setTimeout(() => {
                 close();
+                if (classic) Arcade && Arcade.show('bc');
                 document.getElementById('game').scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'center' });
-                Game.startWhenVisible();
+                if (classic) Game.startWhenVisible(); else Arcade.play();
             }, 350);
         }],
         bugs: ['release the bugs', () => {
@@ -1856,7 +2027,7 @@ const Swarm = (function() {
         ping: [null, () => line('pong. rok@auctoritas.si responds within a business day.')],
         make: [null, (args) => line(args[0] === 'coffee' ? 'make: *** No rule to make target \'coffee\'. Try `coffee`.' : 'make: Nothing to be done for \'all\'.')],
         konami: [null, () => line('↑ ↑ ↓ ↓ ← → ← → B A. Close this first.')],
-        score: [null, () => line(Game ? `Bug Crusher high score: ${Game.hiScore}` : 'No game here.')]
+        score: [null, () => line(Game ? `Bug Crusher high score: ${Game.hiScore}. Managing Rok best: ${Arcade ? Arcade.best : 0} bugs.` : 'No game here.')]
     };
     const NAMES = Object.keys(COMMANDS);
 
