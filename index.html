@@ -31,9 +31,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rok Knez · CTO, Engineer, Founder of Auctoritas</title>
-    <meta name="description" content="Rok Knez. Hands-on CTO and senior engineer with 20+ years building software, AI products, and engineering teams.">
+    <meta name="description" content="Rok Knez. Hands-on CTO with 20+ years in software, now building voice AI, AI agents and the engineering teams that run them.">
     <meta property="og:title" content="Rok Knez · CTO, Engineer, Founder of Auctoritas">
-    <meta property="og:description" content="Hands-on CTO and senior engineer with 20+ years building software, AI products, and engineering teams.">
+    <meta property="og:description" content="Hands-on CTO with 20+ years in software, now building voice AI, AI agents and the engineering teams that run them.">
     <meta property="og:type" content="website">
     <link rel="canonical" href="https://knez.io/">
     <meta name="author" content="Rok Knez">
@@ -45,10 +45,10 @@
     <meta property="og:image:alt" content="Rok Knez · CTO, Engineer, Founder of Auctoritas">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Rok Knez · CTO, Engineer, Founder of Auctoritas">
-    <meta name="twitter:description" content="Hands-on CTO and senior engineer with 20+ years building software, AI products, and engineering teams.">
+    <meta name="twitter:description" content="Hands-on CTO with 20+ years in software, now building voice AI, AI agents and the engineering teams that run them.">
     <meta name="twitter:image" content="https://knez.io/og-image.png">
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#0d0c12" media="(prefers-color-scheme: dark)">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <script type="application/ld+json">
@@ -62,10 +62,10 @@
           "url": "https://knez.io/",
           "email": "mailto:rok@auctoritas.si",
           "jobTitle": "CTO",
-          "description": "Hands-on CTO and senior engineer with 20+ years building software, AI products, and engineering teams.",
+          "description": "Hands-on CTO with 20+ years in software, now building voice AI, AI agents and the engineering teams that run them.",
           "worksFor": { "@type": "Organization", "name": "HeyRosie", "url": "https://heyrosie.com" },
           "address": { "@type": "PostalAddress", "addressCountry": "SI" },
-          "knowsAbout": ["Software engineering", "Voice AI", "AI agents", "Software architecture", "Fractional CTO"],
+          "knowsAbout": ["Voice AI", "AI agents", "AI-assisted engineering", "Cloud infrastructure", "Software architecture", "Fractional CTO"],
           "sameAs": ["https://github.com/zenkkor", "https://www.linkedin.com/in/rok-knez/"]
         },
         {
@@ -83,7 +83,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <!-- Press Start 2P (arcade only) is loaded lazily when the arcade scrolls near. -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <script>
       (function() {
         var root = document.documentElement;
@@ -97,47 +97,66 @@
     </script>
     <style>
         /* ========== TOKENS ========== */
+        /* Direction: one violet, owning the hero and the closing slab. Everything else is
+           violet-tinted ink on white, one grotesque in two weights, and no boxes. */
         :root {
+            color-scheme: light;
             --background: #ffffff;
-            --foreground: #0a0a0a;
-            --muted-foreground: #71717a;
-            --muted: #fafafa;
-            --border: #e7e7ea;
-            --card: #fcfcfd;
-            --primary: #0a0a0a;
+            --foreground: #17141f;
+            --muted-foreground: #5d586b;
+            --muted: #f6f4fb;
+            --border: #e4e0ee;
+            --card: #ffffff;
+            --primary: #17141f;
             --primary-foreground: #ffffff;
-            --secondary: #f4f4f5;
-            --secondary-foreground: #0a0a0a;
+            --secondary: #efecf7;
+            --secondary-foreground: #17141f;
 
-            --green: #16a34a;
+            --green: #15803d;
             --red:   #dc2626;
-            --amber: #d97706;
+            --amber: #b45309;
 
-            /* Auctoritas brand purple, used as the primary accent */
-            --purple: #7c3aed;
-            --purple-soft: rgba(124, 58, 237, 0.08);
+            --purple: #6d28d9;
+            --purple-soft: #ede7fb;
+            --accent: #5b21b6;
 
-            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+            --slab: #35177f;
+            --slab-foreground: #ffffff;
+            --slab-soft: #d9cff7;
+            --slab-rule: #563aa8;
+
+            --font-sans: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
             --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
             --font-pixel: 'Press Start 2P', monospace;
+
+            --gutter: clamp(1.25rem, 4vw, 2.5rem);
+            --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
         }
         html.dark {
-            --background: #0a0a0a;
-            --foreground: #ededed;
-            --muted-foreground: #a1a1aa;
-            --muted: #141416;
-            --border: #232328;
-            --card: #111114;
-            --primary: #ededed;
-            --primary-foreground: #0a0a0a;
-            --secondary: #1f1f23;
-            --secondary-foreground: #ededed;
+            color-scheme: dark;
+            --background: #0d0c12;
+            --foreground: #eceaf3;
+            --muted-foreground: #aaa5ba;
+            --muted: #14121c;
+            --border: #2a2639;
+            --card: #14121c;
+            --primary: #eceaf3;
+            --primary-foreground: #0d0c12;
+            --secondary: #1f1c2b;
+            --secondary-foreground: #eceaf3;
+            --green: #4ade80;
+            --red: #f87171;
+            --amber: #fbbf24;
             --purple: #a78bfa;
-            --purple-soft: rgba(167, 139, 250, 0.10);
+            --purple-soft: #241d3d;
+            --accent: #b9a4ff;
+            --slab: #2b1670;
+            --slab-soft: #d2c7f4;
+            --slab-rule: #4a339a;
         }
 
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
+        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
         body {
             font-family: var(--font-sans);
             background: var(--background);
@@ -145,79 +164,76 @@
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
             line-height: 1.6;
-            font-size: 16px;
-            transition: background-color 0.2s, color 0.2s;
+            font-size: 1rem;
+            -webkit-tap-highlight-color: transparent;
         }
-        a { color: inherit; text-decoration: none; transition: color 0.2s; }
+        @media (min-width: 960px) { body { font-size: 1.0625rem; } }
+        a { color: inherit; text-decoration: none; }
+        a, button { touch-action: manipulation; }
         button { font-family: inherit; cursor: pointer; }
         img { max-width: 100%; display: block; }
-        ::selection { background: var(--purple-soft); color: var(--foreground); }
+        ::selection { background: var(--purple); color: #fff; }
+        :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+        .hero :focus-visible, .cta-final :focus-visible, footer.site-footer :focus-visible { outline-color: #fff; }
+        [id] { scroll-margin-top: 5rem; }
+        h1, h2, h3 { text-wrap: balance; }
+        p { text-wrap: pretty; }
 
         /* ========== HEADER ========== */
         header.site-header {
             position: sticky;
             top: 0; left: 0; right: 0;
             z-index: 50;
-            background: color-mix(in srgb, var(--background) 90%, transparent);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+            background: var(--background);
+            border-bottom: 1px solid var(--border);
         }
         header.site-header nav {
-            max-width: 1180px;
+            max-width: calc(1120px + 2 * var(--gutter));
             margin: 0 auto;
-            padding: 0.4rem 1.5rem;
+            padding: 0 var(--gutter);
             min-height: 64px;
             display: flex;
             align-items: center;
             justify-content: space-between;
         }
-        .brand {
-            display: inline-flex;
-            align-items: center;
-            height: 64px;
-        }
-        .brand-mark {
-            width: 40px;
-            height: 40px;
-            display: block;
-            color: var(--foreground);
-            transition: color 0.2s;
-        }
+        .brand { display: inline-flex; align-items: center; min-height: 44px; }
+        .brand-mark { width: 34px; height: 34px; display: block; color: var(--foreground); }
         .brand-mark .accent { color: var(--purple); }
-        .brand:hover .brand-mark { color: var(--purple); }
-        @media (max-width: 640px) {
-            header.site-header nav { min-height: 56px; padding: 0.4rem 1rem; }
-            .brand { height: 48px; }
-            .brand-mark { width: 30px; height: 30px; }
-        }
-        .nav-actions {
-            display: flex;
-            align-items: center;
-            gap: 1.5rem;
-        }
+        .nav-actions { display: flex; align-items: center; gap: 0.25rem; }
         .nav-actions a {
-            font-size: 0.875rem;
+            font-size: 0.9375rem;
+            font-weight: 500;
             color: var(--muted-foreground);
-            transition: color 0.2s;
+            padding: 0.6rem 0.8rem;
+            border-radius: 0.5rem;
+            transition: color 0.15s;
         }
         .nav-actions a:hover { color: var(--foreground); }
         .nav-toggle { display: none; }
+        .nav-toggle, .theme-toggle {
+            background: none;
+            border: 0;
+            color: var(--foreground);
+            width: 44px;
+            height: 44px;
+            border-radius: 0.5rem;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.15s;
+        }
+        .theme-toggle { display: inline-flex; }
+        @media (hover: hover) and (pointer: fine) {
+            .nav-toggle:hover, .theme-toggle:hover { background: var(--secondary); }
+        }
+        .nav-toggle svg { width: 22px; height: 22px; }
+        .theme-toggle svg { width: 19px; height: 19px; }
+        html:not(.dark) .icon-sun { display: none; }
+        html.dark .icon-moon { display: none; }
         @media (max-width: 640px) {
+            header.site-header nav { min-height: 56px; }
+            .brand-mark { width: 30px; height: 30px; }
             .nav-actions a { display: none; }
-            .nav-toggle {
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                background: none;
-                border: none;
-                color: var(--foreground);
-                padding: 0.45rem;
-                border-radius: 0.5rem;
-                transition: background-color 0.2s;
-            }
-            .nav-toggle:hover { background: var(--secondary); }
-            .nav-toggle svg { width: 22px; height: 22px; }
+            .nav-toggle { display: inline-flex; }
         }
         .mobile-menu {
             display: none;
@@ -226,393 +242,218 @@
             left: 0; right: 0;
             background: var(--background);
             border-bottom: 1px solid var(--border);
-            padding: 0.5rem 1.25rem 1rem;
+            padding: 0.25rem var(--gutter) 0.75rem;
             flex-direction: column;
         }
         .mobile-menu.open { display: flex; }
         .mobile-menu a {
-            font-size: 1rem;
-            color: var(--foreground);
-            padding: 0.75rem 0;
-            border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+            font-size: 1.125rem;
+            font-weight: 600;
+            padding: 0.85rem 0;
+            border-bottom: 1px solid var(--border);
         }
         .mobile-menu a:last-child { border-bottom: 0; }
-        .theme-toggle {
-            background: none;
-            border: none;
-            color: var(--foreground);
-            padding: 0.45rem;
-            border-radius: 0.5rem;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            transition: background-color 0.2s;
-        }
-        .theme-toggle:hover { background: var(--secondary); }
-        .theme-toggle svg { width: 18px; height: 18px; }
-        html:not(.dark) .icon-sun { display: none; }
-        html.dark .icon-moon { display: none; }
 
         /* ========== LAYOUT ========== */
-        .container {
-            max-width: 1024px;
+        .container, .wrap {
+            max-width: calc(1120px + 2 * var(--gutter));
             margin: 0 auto;
-            padding: 0 1.5rem;
+            padding: 0 var(--gutter);
         }
 
         /* ========== HERO ========== */
         .hero {
-            position: relative;
-            padding: 5rem 0 3rem;
-            overflow: hidden;
-        }
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: -30%;
-            right: -10%;
-            width: 70vw;
-            height: 160%;
-            background: radial-gradient(closest-side, var(--purple-soft), transparent 75%);
-            pointer-events: none;
-            z-index: 0;
-        }
-        .hero::after {
-            content: '';
-            position: absolute;
-            top: 20%;
-            left: -15%;
-            width: 45vw;
-            height: 120%;
-            background: radial-gradient(closest-side, color-mix(in srgb, var(--purple) 4%, transparent), transparent 70%);
-            pointer-events: none;
-            z-index: 0;
-        }
-        .hero-inner {
-            position: relative;
-            z-index: 1;
-            max-width: 1024px;
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
-        @media (max-width: 640px) {
-            .hero-inner { padding: 0 1.25rem; }
-        }
-        .hero-eyebrow {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-family: var(--font-mono);
-            font-size: 0.7rem;
-            letter-spacing: 0.22em;
-            text-transform: uppercase;
-            color: var(--purple);
-            margin-bottom: 1.75rem;
-        }
-        .hero-eyebrow::before {
-            content: '';
-            width: 1.75rem;
-            height: 1px;
-            background: currentColor;
-            opacity: 0.6;
+            background: var(--slab);
+            color: var(--slab-foreground);
+            padding-block: clamp(3.25rem, 9vw, 7rem) clamp(3rem, 7vw, 5.5rem);
         }
         .hero-h1 {
-            font-size: clamp(2rem, 5.4vw, 3.5rem);
-            font-weight: 700;
-            letter-spacing: -0.03em;
-            line-height: 1.08;
-            margin-bottom: 1.5rem;
-            max-width: 22ch;
+            font-size: clamp(2.35rem, 1.15rem + 5.3vw, 4.75rem);
+            font-weight: 800;
+            letter-spacing: -0.035em;
+            line-height: 1.02;
+            max-width: 21ch;
         }
-        .hero-h1 .accent { color: var(--purple); font-weight: 700; }
+        .hero-row {
+            display: grid;
+            gap: 2.75rem;
+            margin-top: clamp(1.75rem, 4vw, 3rem);
+        }
+        @media (min-width: 960px) {
+            .hero-row { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); column-gap: 5rem; align-items: end; }
+        }
         .hero-sub {
-            font-size: clamp(1rem, 1.4vw, 1.125rem);
-            color: var(--muted-foreground);
-            line-height: 1.65;
-            max-width: 56ch;
-            margin-bottom: 2rem;
+            font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.25rem);
+            color: var(--slab-soft);
+            line-height: 1.55;
+            max-width: 54ch;
         }
-        .hero-sub strong { color: var(--foreground); font-weight: 600; }
+        .hero-sub strong { color: #fff; font-weight: 600; }
         .hero-cta {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 0.875rem 1.5rem;
-            margin-bottom: 4rem;
+            gap: 0.5rem 1.75rem;
+            margin-top: 2rem;
         }
-        .hero-cta .pipe {
-            width: 1px;
-            height: 18px;
-            background: var(--border);
-        }
-        .hero-stats {
+        .record { border-bottom: 1px solid var(--slab-rule); }
+        .record > div {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1.75rem 2rem;
-            padding-top: 2.5rem;
-            border-top: 1px solid var(--border);
+            grid-template-columns: 5.25rem 1fr;
+            gap: 1rem;
+            align-items: baseline;
+            padding: 0.7rem 0;
+            border-top: 1px solid var(--slab-rule);
         }
-        @media (min-width: 760px) {
-            .hero-stats { grid-template-columns: repeat(4, 1fr); }
-        }
-        .hero-stat .big {
-            display: block;
-            font-size: clamp(1.65rem, 2.6vw, 2.1rem);
+        .record dt {
+            font-size: 1.1875rem;
             font-weight: 700;
-            letter-spacing: -0.025em;
-            line-height: 1.1;
+            letter-spacing: -0.01em;
         }
-        .hero-stat .small {
-            display: block;
-            margin-top: 0.5rem;
-            font-family: var(--font-mono);
-            font-size: 0.65rem;
-            text-transform: uppercase;
-            letter-spacing: 0.18em;
-            color: var(--muted-foreground);
+        .record dd { color: var(--slab-soft); font-size: 0.9375rem; line-height: 1.4; }
+
+        @media (prefers-reduced-motion: no-preference) {
+            html.js .hero-h1, html.js .hero-row { animation: rise 0.7s var(--ease-out) both; }
+            html.js .hero-row { animation-delay: 0.09s; }
+            @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
         }
 
         /* ========== BUTTONS ========== */
         .btn-primary {
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
-            padding: 0.7rem 1.25rem;
-            background: var(--foreground);
-            color: var(--background);
-            font-family: var(--font-mono);
-            font-size: 0.78rem;
-            font-weight: 500;
-            letter-spacing: 0.04em;
+            gap: 0.6rem;
+            min-height: 48px;
+            padding: 0.75rem 1.35rem;
+            background: #fff;
+            color: #35177f;
+            font-size: 1rem;
+            font-weight: 600;
             border: 0;
-            border-radius: 0.375rem;
-            transition: opacity 0.2s, transform 0.1s;
+            border-radius: 0.5rem;
+            transition: background-color 0.15s, transform 0.12s var(--ease-out);
         }
-        .btn-primary:hover { opacity: 0.88; }
-        .btn-primary:active { transform: translateY(1px); }
-        .btn-primary svg { width: 14px; height: 14px; }
+        .btn-primary:active { transform: scale(0.97); }
+        .btn-primary svg { width: 17px; height: 17px; }
         .btn-ghost {
             display: inline-flex;
             align-items: center;
-            gap: 0.4rem;
-            font-size: 0.875rem;
-            color: var(--muted-foreground);
-            transition: color 0.2s;
-        }
-        .btn-ghost:hover { color: var(--foreground); }
-        .btn-ghost svg { width: 16px; height: 16px; }
-
-        /* ========== SECTION HEADER (numbered, editorial) ========== */
-        section.block {
-            padding: 4.5rem 0;
-            position: relative;
-        }
-        section.block + section.block {
-            border-top: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
-        }
-        .block-head {
-            margin-bottom: 2.5rem;
-        }
-        .block-num {
-            display: inline-block;
-            font-family: var(--font-mono);
-            font-size: 0.78rem;
+            gap: 0.5rem;
+            min-height: 44px;
+            font-size: 1rem;
             font-weight: 500;
-            color: var(--purple);
-            letter-spacing: 0.05em;
-            margin-bottom: 0.75rem;
+            color: #fff;
+            text-decoration: underline;
+            text-decoration-color: var(--slab-rule);
+            text-decoration-thickness: 1px;
+            text-underline-offset: 0.3em;
+            transition: text-decoration-color 0.15s;
         }
+        .btn-ghost svg { width: 17px; height: 17px; }
+        @media (hover: hover) and (pointer: fine) {
+            .btn-primary:hover { background: var(--slab-soft); }
+            .btn-ghost:hover { text-decoration-color: #fff; }
+        }
+
+        /* ========== SECTIONS ========== */
+        section.block { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+        section.block.tint { background: var(--muted); }
         .block-title {
-            font-size: clamp(1.6rem, 3vw, 2.1rem);
-            font-weight: 700;
-            letter-spacing: -0.025em;
-            line-height: 1.15;
-            max-width: 32ch;
+            font-size: clamp(1.85rem, 1.1rem + 2.7vw, 2.85rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.05;
         }
         .block-lead {
-            margin-top: 0.875rem;
-            font-size: 1.05rem;
-            color: var(--muted-foreground);
-            line-height: 1.65;
-            max-width: 60ch;
-        }
-
-        /* ========== GRIDS ========== */
-        .grid-3 {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 1rem;
-        }
-        @media (min-width: 768px) {
-            .grid-3 { grid-template-columns: repeat(3, 1fr); }
-        }
-        .grid-2 {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 1.25rem;
-        }
-        @media (min-width: 768px) {
-            .grid-2 { grid-template-columns: 1.4fr 1fr; }
-        }
-
-        /* ========== CARDS ========== */
-        .card {
-            border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
-            background: color-mix(in srgb, var(--card) 70%, transparent);
-            border-radius: 0.75rem;
-            padding: 1.5rem;
-            transition: border-color 0.3s, background-color 0.3s, transform 0.3s;
-        }
-        .card:hover {
-            border-color: color-mix(in srgb, var(--foreground) 25%, transparent);
-            background: var(--card);
-        }
-        .card-icon {
-            width: 1.25rem;
-            height: 1.25rem;
-            color: var(--muted-foreground);
-            margin-bottom: 0.85rem;
-        }
-        .card h3 {
-            font-size: 1.0625rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-            letter-spacing: -0.01em;
-        }
-        .card p {
-            font-size: 0.9rem;
-            color: var(--muted-foreground);
-            line-height: 1.6;
-        }
-        .card.feature {
-            border-color: color-mix(in srgb, var(--purple) 40%, transparent);
-            background: color-mix(in srgb, var(--card) 90%, transparent);
-            position: relative;
-        }
-        .card.feature .feature-badge {
-            position: absolute;
-            top: -0.65rem;
-            left: 1.25rem;
-            background: var(--purple);
-            color: #fff;
-            font-family: var(--font-mono);
-            font-size: 0.62rem;
-            font-weight: 500;
-            letter-spacing: 0.08em;
-            padding: 0.2rem 0.55rem;
-            border-radius: 999px;
-            text-transform: uppercase;
-        }
-        .card .card-icon.purple { color: var(--purple); }
-        .card ul {
-            list-style: none;
-            margin-top: 1.1rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-        }
-        .card ul li {
-            font-size: 0.875rem;
-            display: flex;
-            gap: 0.55rem;
-            align-items: flex-start;
-            color: var(--foreground);
-        }
-        .card ul li::before {
-            content: '·';
-            color: var(--purple);
-            font-weight: 700;
-            margin-top: -2px;
-        }
-
-        /* ========== ABOUT ========== */
-        .about-text p {
-            font-size: 1rem;
-            color: var(--foreground);
-            line-height: 1.8;
-            margin-bottom: 1rem;
-            max-width: 64ch;
-        }
-        .about-text p strong { font-weight: 600; }
-        .about-grid { display: grid; grid-template-columns: 1fr; gap: 2.5rem; align-items: start; }
-        @media (min-width: 880px) {
-            .about-grid { grid-template-columns: 1.6fr 1fr; gap: 3rem; }
-        }
-        .about-meta {
-            border-left: 2px solid var(--purple);
-            padding-left: 1.25rem;
-        }
-        .about-meta dt {
-            font-family: var(--font-mono);
-            font-size: 0.65rem;
-            text-transform: uppercase;
-            letter-spacing: 0.18em;
-            color: var(--muted-foreground);
             margin-top: 1rem;
+            color: var(--muted-foreground);
+            line-height: 1.55;
+            max-width: 38ch;
         }
-        .about-meta dt:first-child { margin-top: 0; }
-        .about-meta dd { font-size: 0.95rem; margin-top: 0.2rem; }
+        .split { display: grid; gap: 2.25rem; }
+        @media (min-width: 960px) {
+            .split { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: 4rem; align-items: start; }
+            .split > .block-head { position: sticky; top: 6.5rem; }
+        }
 
-        /* ========== TECH CHIPS ========== */
-        .chips {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
+        /* Where things break: three statements, no boxes */
+        .trio { display: grid; gap: 2rem; margin-top: clamp(2rem, 5vw, 3.5rem); }
+        @media (min-width: 760px) { .trio { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.75rem; } }
+        .trio > div { border-top: 2px solid var(--foreground); padding-top: 1.1rem; }
+        .trio h3 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.25; }
+        .trio p { margin-top: 0.6rem; color: var(--muted-foreground); }
+
+        /* What I take on: one row per kind of work */
+        .offer {
+            display: grid;
+            gap: 1.25rem 3rem;
+            padding-block: 1.85rem;
+            border-top: 1px solid var(--border);
         }
-        .chip {
-            padding: 0.4rem 0.85rem;
-            border-radius: 999px;
-            background: var(--secondary);
-            color: var(--secondary-foreground);
-            font-size: 0.8rem;
+        .offer:first-child { padding-top: 0; border-top: 0; }
+        .offer:last-child { padding-bottom: 0; }
+        @media (min-width: 700px) { .offer { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); } }
+        .offer h3 { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+        .offer .flag { display: block; margin-bottom: 0.35rem; color: var(--accent); font-size: 0.9375rem; font-weight: 600; }
+        .offer p { margin-top: 0.6rem; color: var(--muted-foreground); }
+        .offer ul { list-style: none; display: grid; gap: 0.55rem; align-content: start; }
+        .offer li { position: relative; padding-left: 1.15rem; font-weight: 500; line-height: 1.4; }
+        .offer li::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0.5em;
+            width: 6px; height: 6px;
+            background: var(--purple);
+        }
+
+        /* Background */
+        .about-text p { margin-bottom: 1.1rem; line-height: 1.7; max-width: 62ch; }
+        .about-text p:last-child { margin-bottom: 0; }
+        .about-text p:first-child {
+            font-size: clamp(1.2rem, 1rem + 0.8vw, 1.45rem);
             font-weight: 500;
-            font-family: var(--font-mono);
+            line-height: 1.4;
+            letter-spacing: -0.01em;
+            margin-bottom: 1.5rem;
         }
+        .about-text p strong { font-weight: 700; }
+        .about-meta { border-top: 2px solid var(--foreground); padding-top: 1rem; }
+        .about-meta dt { font-size: 0.875rem; color: var(--muted-foreground); margin-top: 0.9rem; }
+        .about-meta dt:first-child { margin-top: 0; }
+        .about-meta dd { font-weight: 600; line-height: 1.45; }
+        @media (min-width: 960px) {
+            .split.about > .block-head { position: static; grid-column: 1; grid-row: 1; }
+            .split.about > .about-text { grid-column: 2; grid-row: 1 / span 2; }
+            .split.about > .about-meta { grid-column: 1; grid-row: 2; max-width: 20rem; }
+        }
+
+        /* Stack */
+        .stack > div { display: grid; gap: 0.25rem 2rem; padding-block: 1.1rem; border-top: 1px solid var(--border); }
+        .stack > div:first-child { border-top: 0; padding-top: 0; }
+        .stack > div:last-child { padding-bottom: 0; }
+        @media (min-width: 700px) { .stack > div { grid-template-columns: 15rem 1fr; } }
+        .stack dt { font-weight: 700; }
+        .stack dd { color: var(--muted-foreground); line-height: 1.55; }
 
         /* ========== GAME ========== */
-        .game-section {
-            padding-block: 4.5rem;          /* keep .container's side gutter */
-            border-top: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
-        }
+        .game-section { padding-block: clamp(3.5rem, 8vw, 6rem); }
         .game-wrapper { text-align: center; }
-        .game-tag {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.55rem;
-            font-family: var(--font-mono);
-            font-size: 0.65rem;
-            color: var(--muted-foreground);
-            text-transform: uppercase;
-            letter-spacing: 0.18em;
-            margin-bottom: 1rem;
-        }
-        .game-tag .dot {
-            width: 0.45rem;
-            height: 0.45rem;
-            border-radius: 50%;
-            background: var(--amber);
-        }
+        .game-tag { display: block; color: var(--muted-foreground); font-size: 0.9375rem; font-weight: 500; margin-bottom: 0.4rem; }
         .game-frame {
             display: inline-block;
-            border: 1px solid var(--foreground);
-            border-radius: 0.5rem;
+            max-width: 100%;
+            border-radius: 0.75rem;
             overflow: hidden;
             background: #0a0a12;
-            box-shadow:
-                0 1px 0 0 color-mix(in srgb, var(--foreground) 8%, transparent),
-                0 12px 32px -8px color-mix(in srgb, var(--foreground) 12%, transparent);
+            box-shadow: 0 1px 2px rgba(23, 20, 31, 0.12), 0 18px 40px -18px rgba(23, 20, 31, 0.45);
         }
-        #game-canvas {
-            display: block;
-            background: #0a0a12;
-            image-rendering: pixelated;
-            max-width: 100%;
-        }
+        html.dark .game-frame { box-shadow: 0 0 0 1px var(--border); }
+        #game-canvas { display: block; background: #0a0a12; image-rendering: pixelated; max-width: 100%; height: auto; }
         .game-info {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 0.5rem 0.875rem;
+            padding: 0.6rem 0.875rem;
             background: #0a0a12;
             border-top: 1px solid #232328;
             font-family: var(--font-pixel);
@@ -621,11 +462,8 @@
         }
         .game-score { color: #6ee7b7; }
         .game-status { color: #a1a1aa; }
-        .game-desc {
-            margin-top: 1.25rem;
-            color: var(--muted-foreground);
-            font-size: 0.85rem;
-        }
+        .game-desc { margin-top: 1.25rem; color: var(--muted-foreground); font-size: 0.9375rem; }
+        .game-desc.intro { margin: 0 auto 1.75rem; max-width: 52ch; }
         .game-desc kbd {
             font-family: var(--font-mono);
             font-size: 0.75rem;
@@ -636,89 +474,54 @@
             color: var(--foreground);
         }
         .game-h2 {
-            font-size: clamp(1.4rem, 2.4vw, 1.875rem);
-            font-weight: 700;
-            letter-spacing: -0.02em;
+            font-size: clamp(1.6rem, 1.1rem + 1.8vw, 2.25rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
             margin-bottom: 0.75rem;
         }
 
-        /* ========== CTA ========== */
+        /* ========== CLOSING SLAB ========== */
         .cta-final {
-            padding: 5rem 0 6rem;
-            text-align: center;
-            border-top: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+            background: var(--slab);
+            color: var(--slab-foreground);
+            padding-block: clamp(4rem, 9vw, 7rem) clamp(3rem, 6vw, 4.5rem);
         }
         .cta-final h2 {
-            font-size: clamp(1.6rem, 2.8vw, 2.25rem);
-            font-weight: 700;
-            letter-spacing: -0.025em;
-            margin-bottom: 0.85rem;
+            font-size: clamp(2.1rem, 1.1rem + 4.6vw, 4.25rem);
+            font-weight: 800;
+            letter-spacing: -0.035em;
+            line-height: 1.02;
+            max-width: 16ch;
         }
-        .cta-final p {
-            color: var(--muted-foreground);
-            font-size: 0.95rem;
-            margin-bottom: 2rem;
-            max-width: 48ch;
-            margin-left: auto;
-            margin-right: auto;
-        }
-        .contact-links {
-            display: flex;
-            gap: 0.75rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        .contact-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.625rem 1.1rem;
-            border: 1px solid var(--border);
-            border-radius: 0.4rem;
-            font-size: 0.875rem;
-            color: var(--foreground);
-            transition: border-color 0.2s, background-color 0.2s;
-        }
-        .contact-link:hover {
-            border-color: var(--purple);
-            background: var(--purple-soft);
-        }
-        .contact-link svg { width: 16px; height: 16px; }
+        .cta-final p { color: var(--slab-soft); margin-top: 1.25rem; max-width: 50ch; font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.2rem); line-height: 1.55; }
+        .contact-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.75rem; margin-top: 2.25rem; }
 
         /* ========== FOOTER ========== */
         footer.site-footer {
-            padding: 2rem 1.5rem 3rem;
-            border-top: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
-            color: var(--muted-foreground);
-            font-size: 0.8rem;
-            text-align: center;
+            background: var(--slab);
+            color: var(--slab-soft);
+            font-size: 0.875rem;
+            padding-bottom: max(2rem, env(safe-area-inset-bottom));
         }
-        footer.site-footer .ai-tag {
-            font-family: var(--font-mono);
-            font-size: 0.62rem;
-            text-transform: uppercase;
-            letter-spacing: 0.2em;
-            margin-top: 0.5rem;
-            opacity: 0.65;
+        footer.site-footer .wrap > div {
+            border-top: 1px solid var(--slab-rule);
+            padding-top: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 0.35rem 2rem;
         }
         footer.site-footer kbd {
             font-family: var(--font-mono);
-            padding: 0 0.3rem;
-            border: 1px solid var(--border);
+            font-size: 0.8em;
+            padding: 0 0.35rem;
+            border: 1px solid var(--slab-rule);
             border-radius: 3px;
         }
 
-        /* ========== REVEAL ========== */
-        /* Only hide when JS is running, so the page is fully readable without it. */
-        html.js [data-reveal] {
-            opacity: 0;
-            transform: translateY(14px);
-            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        html.js [data-reveal].in-view {
-            opacity: 1;
-            transform: translateY(0);
-        }
+        /* Content is visible by default; the scroll hooks stay for the scripts that use them. */
+        html.js [data-reveal], html.js [data-reveal].in-view { opacity: 1; transform: none; }
         html:not(.js) .game-section,
         html:not(.js) .js-only { display: none; }
 
@@ -741,6 +544,7 @@
             line-height: 1.2;
             transition: color 0.2s, border-color 0.2s;
         }
+        .term-launch { margin-inline: 0.5rem 0.25rem; }
         .term-launch:hover { color: var(--purple); border-color: var(--purple); }
         .term {
             position: fixed;
@@ -888,11 +692,10 @@
             html.js [data-reveal] { opacity: 1; transform: none; }
         }
 
-        /* ========== RESPONSIVE TWEAKS ========== */
+        /* ========== SMALL SCREENS ========== */
         @media (max-width: 640px) {
-            footer.site-footer { padding-bottom: 5rem; }
-            .hero { padding-top: 3.25rem; padding-bottom: 2rem; }
-            section.block { padding: 3.25rem 0; }
+            .hero-cta .btn-primary, .contact-links .btn-primary { width: 100%; justify-content: center; }
+            .term-launch { min-width: 44px; min-height: 44px; border-color: transparent; font-size: 0.875rem; }
         }
     </style>
 </head>
@@ -943,27 +746,21 @@
 
 <a id="top"></a>
 
-<!-- ============================================================
-     HERO
-============================================================ -->
+<main>
+<!-- HERO -->
 <section class="hero">
-    <div class="hero-inner">
-        <span class="hero-eyebrow">Auctoritas · Software, AI, CTO</span>
-        <h1 class="hero-h1">
-            I'm <span class="accent">Rok</span>. I lead engineering and ship the products other teams only roadmap.
-        </h1>
-        <p class="hero-sub">
-            Twenty years of <strong>CTO and senior engineering work</strong>. Currently <strong>co-founder and CTO at HeyRosie</strong>. Previously CTO at <strong>CartHook</strong> (acquired by Shop Circle) and head of engineering at <strong>Rally</strong>. Founder of <strong>Auctoritas</strong>.
-        </p>
-        <div class="hero-cta">
+    <div class="wrap">
+        <h1 class="hero-h1">I&rsquo;m Rok. I lead engineering and ship the products other teams only roadmap.</h1>
+        <div class="hero-row">
+            <div>
+                <p class="hero-sub">
+                    Twenty years of <strong>CTO and senior engineering work</strong>, now centred on AI in production. Currently <strong>CTO at HeyRosie</strong>. Previously CTO at <strong>CartHook</strong> (acquired by Shop Circle) and head of engineering at <strong>Rally</strong>. Founder of <strong>Auctoritas</strong>.
+                </p>
+                <div class="hero-cta">
             <a href="mailto:rok@auctoritas.si" class="btn-primary">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="2" y="4" width="20" height="16" rx="2"/>
-                    <path d="M22 7L12 13 2 7"/>
-                </svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7L12 13 2 7"/></svg>
                 rok@auctoritas.si
             </a>
-            <span class="pipe" aria-hidden="true"></span>
             <a href="https://github.com/zenkkor" target="_blank" rel="noopener" class="btn-ghost">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.6.5.5 5.6.5 12c0 5.1 3.3 9.4 7.8 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2.9-.3 1.9-.4 2.9-.4s2 .1 2.9.4c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.5-1.5 7.8-5.8 7.8-10.9C23.5 5.6 18.4.5 12 .5z"/></svg>
                 GitHub
@@ -972,184 +769,151 @@
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.9-3s-2.1 1.5-2.1 2.9v5.6H9.3V9h3.4v1.6c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5v6.3zM5.3 7.4c-1.1 0-2.1-.9-2.1-2.1s.9-2.1 2.1-2.1 2.1.9 2.1 2.1-1 2.1-2.1 2.1zm1.8 13H3.6V9H7v11.4zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6C0 23.2.8 24 1.8 24h20.5c.9 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>
                 LinkedIn
             </a>
-        </div>
-
-        <div class="hero-stats">
-            <div class="hero-stat">
-                <span class="big stat-number" data-count="20" data-suffix="+">20+</span>
-                <span class="small">Years building</span>
+                </div>
             </div>
-            <div class="hero-stat">
-                <span class="big stat-number" data-prefix="$" data-count="1.5" data-suffix="B+" data-decimals="1">$1.5B+</span>
-                <span class="small">Processed at CartHook</span>
-            </div>
-            <div class="hero-stat">
-                <span class="big stat-number" data-count="3.6" data-suffix="M+" data-decimals="1">3.6M+</span>
-                <span class="small">AI call minutes at HeyRosie</span>
-            </div>
-            <div class="hero-stat">
-                <span class="big stat-number" data-count="2.5" data-suffix="K+" data-decimals="1">2.5K+</span>
-                <span class="small">Businesses served</span>
-            </div>
+            <dl class="record">
+                <div><dt>20+</dt><dd>years building software and leading teams</dd></div>
+                <div><dt>$1.5B+</dt><dd>processed at CartHook</dd></div>
+                <div><dt>3.6M+</dt><dd>AI call minutes at HeyRosie</dd></div>
+                <div><dt>2,500+</dt><dd>businesses served by HeyRosie</dd></div>
+            </dl>
         </div>
     </div>
 </section>
 
-<div class="container">
-
-<!-- ============================================================
-     01 - WHERE THINGS USUALLY BREAK
-============================================================ -->
+<!-- WHERE THINGS USUALLY BREAK -->
 <section class="block" data-reveal>
-    <header class="block-head">
-        <span class="block-num">01</span>
-        <h2 class="block-title">Where things usually break.</h2>
-        <p class="block-lead">A short list of the patterns I see most often when founders bring me in.</p>
-    </header>
-    <div class="grid-3">
-        <div class="card" data-reveal>
-            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
-            <h3>Vision faster than velocity</h3>
-            <p>You have a roadmap and an engineering team. Cadence is slow, scope creeps, AI experiments never make it out of branches.</p>
-        </div>
-        <div class="card" data-reveal>
-            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-            <h3>Stuck between stages</h3>
-            <p>Prototype works, production breaks. You need someone who has lived through 0 to 1, 1 to 100, and the years that follow, without a six-month onboarding tax.</p>
-        </div>
-        <div class="card" data-reveal>
-            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/></svg>
-            <h3>AI without a system</h3>
-            <p>Every engineer uses AI tools differently. No shared playbook, no measurable lift, no clear path from a working demo to a working product.</p>
+    <div class="wrap">
+        <header class="block-head">
+            <h2 class="block-title">Where things usually break.</h2>
+            <p class="block-lead">The patterns I see most often when founders bring me in.</p>
+        </header>
+        <div class="trio">
+            <div>
+                <h3>Vision faster than velocity</h3>
+                <p>You have a roadmap and an engineering team. Cadence is slow, scope creeps, AI experiments never make it out of branches.</p>
+            </div>
+            <div>
+                <h3>Stuck between stages</h3>
+                <p>Prototype works, production breaks. You need someone who has lived through 0 to 1, 1 to 100, and the years that follow, without a six-month onboarding tax.</p>
+            </div>
+            <div>
+                <h3>AI without a system</h3>
+                <p>Every engineer uses AI tools differently. No shared playbook, no measurable lift, no clear path from a working demo to a working product.</p>
+            </div>
         </div>
     </div>
 </section>
 
-<!-- ============================================================
-     02 - WHAT I TAKE ON
-============================================================ -->
-<section class="block" data-reveal id="what-i-do">
-    <header class="block-head">
-        <span class="block-num">02</span>
-        <h2 class="block-title">What I take on.</h2>
-        <p class="block-lead">Three shapes of engagement, depending on what you actually need. All hands-on, all senior.</p>
-    </header>
-    <div class="grid-3">
-        <div class="card" data-reveal>
-            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-            <h3>Software engineering</h3>
-            <p>Full-stack development from concept to production. Web apps, APIs, mobile, microservices, built to scale and built to be handed off.</p>
-            <ul>
-                <li>Greenfield product builds</li>
-                <li>Platform and API design</li>
-                <li>Mobile (Flutter, native)</li>
-                <li>Performance and scaling</li>
-            </ul>
-        </div>
-        <div class="card feature" data-reveal>
-            <span class="feature-badge">Most engagements</span>
-            <svg class="card-icon purple" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></svg>
-            <h3>AI &amp; automation</h3>
-            <p>Voice AI, agents, and automation that move the metric. From RAG to MCP servers to in-house LLM pipelines, production-grade and observable.</p>
-            <ul>
-                <li>Voice and telephony AI</li>
-                <li>Agentic workflows</li>
-                <li>Custom MCP servers</li>
-                <li>RAG and knowledge systems</li>
-            </ul>
-        </div>
-        <div class="card" data-reveal>
-            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 22 20 2 20 12 2"/></svg>
-            <h3>Architecture &amp; CTO</h3>
-            <p>Tech strategy, architecture, hiring, fractional CTO work. Senior judgment without the full-time hire.</p>
-            <ul>
-                <li>Architecture and code review</li>
-                <li>Technical due diligence</li>
-                <li>Hiring and team scaling</li>
-                <li>Fractional CTO</li>
-            </ul>
+<!-- WHAT I TAKE ON -->
+<section class="block tint" data-reveal id="what-i-do">
+    <div class="wrap split">
+        <header class="block-head">
+            <h2 class="block-title">What I take on.</h2>
+            <p class="block-lead">Three shapes of engagement, depending on what you actually need. All hands-on, all senior.</p>
+        </header>
+        <div>
+            <article class="offer">
+                <div>
+                    <span class="flag">Most of my engagements</span>
+                    <h3>AI &amp; automation</h3>
+                    <p>Voice AI, agents, and automation that move the metric. From RAG to MCP servers to in-house LLM pipelines, production-grade and observable.</p>
+                </div>
+                <ul>
+                    <li>Voice and telephony AI</li>
+                    <li>Agentic workflows</li>
+                    <li>Custom MCP servers</li>
+                    <li>RAG and knowledge systems</li>
+                </ul>
+            </article>
+            <article class="offer">
+                <div>
+                    <h3>AI-native engineering</h3>
+                    <p>Products built the way strong teams build now: AI coding agents in the workflow, infrastructure defined as code, automated delivery. Built to scale and built to be handed off.</p>
+                </div>
+                <ul>
+                    <li>Greenfield product builds</li>
+                    <li>AI-assisted development workflows</li>
+                    <li>AWS and Terraform infrastructure</li>
+                    <li>Performance and scaling</li>
+                </ul>
+            </article>
+            <article class="offer">
+                <div>
+                    <h3>Architecture &amp; CTO</h3>
+                    <p>Tech strategy, architecture, AI adoption, fractional CTO work. Senior judgment without the full-time hire.</p>
+                </div>
+                <ul>
+                    <li>Architecture and code review</li>
+                    <li>Technical due diligence</li>
+                    <li>AI strategy and team adoption</li>
+                    <li>Fractional CTO</li>
+                </ul>
+            </article>
         </div>
     </div>
 </section>
 
-<!-- ============================================================
-     03 - BACKGROUND (about + Auctoritas)
-============================================================ -->
+<!-- BACKGROUND -->
 <section class="block" data-reveal id="background">
-    <header class="block-head">
-        <span class="block-num">03</span>
-        <h2 class="block-title">Background.</h2>
-    </header>
-    <div class="about-grid">
+    <div class="wrap split about">
+        <header class="block-head">
+            <h2 class="block-title">Background.</h2>
+        </header>
         <div class="about-text">
-            <p><strong>Entrepreneur and CTO</strong> with 20+ years of building products, leading teams, and wearing every hat a startup demands.</p>
+            <p>Entrepreneur and CTO with 20+ years of building products, leading teams, and wearing every hat a startup demands.</p>
             <p>As CTO at <strong>CartHook</strong>, I built the product that pioneered post-purchase upsells for Shopify. It processed over <strong>$1.5B in merchant transactions</strong> before the acquisition by Shop Circle.</p>
             <p>Led engineering at <strong>Rally</strong>, a Series A headless checkout platform, with a 15-person engineering team and ambitions beyond Shopify.</p>
-            <p>Currently <strong>co-founder and CTO at HeyRosie</strong>. We build AI voice and telephony products that have handled over <strong>3.6M minutes of calls for 2,500+ businesses</strong>.</p>
+            <p>Currently <strong>CTO at HeyRosie</strong>. We build AI voice and telephony products that have handled over <strong>3.6M minutes of calls for 2,500+ businesses</strong>.</p>
             <p>I also run <strong>Auctoritas</strong>, a small studio I work through when I take on outside engagements. No agency layer, no juniors learning on your dime. Just senior engineering output, end to end.</p>
         </div>
         <dl class="about-meta">
             <dt>Currently</dt>
-            <dd>Co-founder & CTO, HeyRosie · Voice AI</dd>
+            <dd>CTO, HeyRosie (voice AI)</dd>
             <dt>Founder</dt>
             <dd>Auctoritas Ltd.</dd>
             <dt>Past</dt>
             <dd>CTO, CartHook (acquired)</dd>
             <dd>Head of Engineering, Rally</dd>
             <dt>Based</dt>
-            <dd>Slovenia · Remote-friendly</dd>
+            <dd>Slovenia, working remotely</dd>
             <dt>Availability</dt>
             <dd>Selective. A few engagements at a time.</dd>
         </dl>
     </div>
 </section>
 
-<!-- ============================================================
-     04 - STACK
-============================================================ -->
-<section class="block" data-reveal>
-    <header class="block-head">
-        <span class="block-num">04</span>
-        <h2 class="block-title">Stack.</h2>
-        <p class="block-lead">Language-agnostic, tool-obsessed. I pick what fits the problem, not what's trending.</p>
-    </header>
-    <div class="chips">
-        <span class="chip">TypeScript</span>
-        <span class="chip">JavaScript</span>
-        <span class="chip">Node.js</span>
-        <span class="chip">Python</span>
-        <span class="chip">Laravel · PHP</span>
-        <span class="chip">React</span>
-        <span class="chip">Angular</span>
-        <span class="chip">Flutter</span>
-        <span class="chip">PostgreSQL</span>
-        <span class="chip">MySQL</span>
-        <span class="chip">Redis</span>
-        <span class="chip">Docker</span>
-        <span class="chip">AWS</span>
-        <span class="chip">GCP</span>
-        <span class="chip">Terraform</span>
-        <span class="chip">CI/CD</span>
-        <span class="chip">GraphQL</span>
-        <span class="chip">REST APIs</span>
-        <span class="chip">AI · LLMs</span>
-        <span class="chip">MCP</span>
-        <span class="chip">Solidity</span>
-        <span class="chip">Ethereum · Web3</span>
+<!-- STACK -->
+<section class="block tint" data-reveal>
+    <div class="wrap split">
+        <header class="block-head">
+            <h2 class="block-title">Stack.</h2>
+            <p class="block-lead">Language-agnostic, tool-obsessed. I pick what fits the problem, not what&rsquo;s trending.</p>
+        </header>
+        <dl class="stack">
+            <div>
+                <dt>AI</dt>
+                <dd>LLM applications, voice AI and telephony, agents, MCP servers, RAG, AI coding agents</dd>
+            </div>
+            <div>
+                <dt>Languages and frameworks</dt>
+                <dd>TypeScript, Node.js, Python, React, Flutter, Laravel and PHP</dd>
+            </div>
+            <div>
+                <dt>Data and infrastructure</dt>
+                <dd>PostgreSQL, Redis, AWS, GCP, Terraform, Docker, CI/CD</dd>
+            </div>
+        </dl>
     </div>
 </section>
 
-</div>
-
-<!-- ============================================================
-     GAME (Easter egg)
-============================================================ -->
+<!-- GAME (Easter egg) -->
 <section class="game-section container" id="game" data-reveal>
     <div class="game-wrapper">
-        <span class="game-tag"><span class="dot"></span> Easter egg</span>
+        <span class="game-tag">An easter egg</span>
         <h2 class="game-h2">Bug Crusher</h2>
-        <p class="game-desc" style="margin-bottom:1.5rem;">
-            Collect <span style="color:var(--green); font-weight:500;">commits</span>, dodge <span style="color:var(--red); font-weight:500;">bugs</span>, grab <span style="color:var(--amber); font-weight:500;">coffee</span> for slow-mo and a <span style="color:var(--purple); font-weight:500;">code review</span> to survive one hit. Ship v1.0 if you can.
+        <p class="game-desc intro">
+            Collect <span style="color:var(--green); font-weight:600;">commits</span>, dodge <span style="color:var(--red); font-weight:600;">bugs</span>, grab <span style="color:var(--amber); font-weight:600;">coffee</span> for slow-mo and a <span style="color:var(--purple); font-weight:600;">code review</span> to survive one hit. Ship v1.0 if you can.
         </p>
         <div class="game-frame">
             <canvas id="game-canvas" width="600" height="400"></canvas>
@@ -1165,39 +929,36 @@
     </div>
 </section>
 
-<!-- ============================================================
-     FINAL CTA
-============================================================ -->
+<!-- CLOSING -->
 <section class="cta-final" id="contact">
-    <div class="container">
-        <h2>Building something? Let's talk.</h2>
+    <div class="wrap">
+        <h2>Building something? Let&rsquo;s talk.</h2>
         <p>I take on a small number of engagements at a time. The fit I look for: founders who need senior hands writing code, shipping product, and making technical calls.</p>
         <div class="contact-links">
-            <a href="mailto:rok@auctoritas.si" class="contact-link">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="2" y="4" width="20" height="16" rx="2"/>
-                    <path d="M22 7L12 13 2 7"/>
-                </svg>
+            <a href="mailto:rok@auctoritas.si" class="btn-primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7L12 13 2 7"/></svg>
                 rok@auctoritas.si
             </a>
-            <a href="https://github.com/zenkkor" target="_blank" rel="noopener" class="contact-link">
+            <a href="https://github.com/zenkkor" target="_blank" rel="noopener" class="btn-ghost">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.6.5.5 5.6.5 12c0 5.1 3.3 9.4 7.8 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2.9-.3 1.9-.4 2.9-.4s2 .1 2.9.4c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.5-1.5 7.8-5.8 7.8-10.9C23.5 5.6 18.4.5 12 .5z"/></svg>
                 GitHub
             </a>
-            <a href="https://www.linkedin.com/in/rok-knez/" target="_blank" rel="noopener" class="contact-link">
+            <a href="https://www.linkedin.com/in/rok-knez/" target="_blank" rel="noopener" class="btn-ghost">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.9-3s-2.1 1.5-2.1 2.9v5.6H9.3V9h3.4v1.6c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5v6.3zM5.3 7.4c-1.1 0-2.1-.9-2.1-2.1s.9-2.1 2.1-2.1 2.1.9 2.1 2.1-1 2.1-2.1 2.1zm1.8 13H3.6V9H7v11.4zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6C0 23.2.8 24 1.8 24h20.5c.9 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>
                 LinkedIn
             </a>
         </div>
     </div>
 </section>
+</main>
 
-<!-- ============================================================
-     FOOTER
-============================================================ -->
 <footer class="site-footer">
-    <p>&copy; <span id="year">2026</span> Auctoritas, Ltd. All rights reserved.</p>
-    <p class="ai-tag">Generated by AI · Reviewed by a human<span class="js-only hint-keys"> · Press <kbd>`</kbd> for a terminal</span></p>
+    <div class="wrap">
+        <div>
+            <p>&copy; <span id="year">2026</span> Auctoritas, Ltd. All rights reserved.</p>
+            <p>Generated by AI, reviewed by a human.<span class="js-only hint-keys"> Press <kbd>`</kbd> for a terminal.</span></p>
+        </div>
+    </div>
 </footer>
 
 <script>
@@ -1962,20 +1723,20 @@ const Swarm = (function() {
         'about.txt':
             '<span class="t-b">Rok Knez</span>, entrepreneur and CTO. 20+ years building products,\n' +
             'leading teams, and wearing every hat a startup demands.\n\n' +
-            'Now:  co-founder &amp; CTO at <span class="t-p">HeyRosie</span> (voice AI, 3.6M+ call minutes, 2,500+ businesses)\n' +
+            'Now:  CTO at <span class="t-p">HeyRosie</span> (voice AI, 3.6M+ call minutes, 2,500+ businesses)\n' +
             'Then: CTO at <span class="t-p">CartHook</span> ($1.5B+ processed, acquired by Shop Circle)\n' +
             '      Head of Engineering at <span class="t-p">Rally</span> (Series A headless checkout)\n' +
             'Also: founder of <span class="t-p">Auctoritas</span>, the studio for outside engagements.',
         'work.txt':
             '<span class="t-b">What I take on</span>\n\n' +
-            '<span class="t-g">●</span> Software engineering   greenfield builds, APIs, mobile, scaling\n' +
-            '<span class="t-p">●</span> AI &amp; automation       voice AI, agents, MCP servers, RAG\n' +
-            '<span class="t-a">●</span> Architecture &amp; CTO    reviews, due diligence, hiring, fractional CTO\n\n' +
+            '<span class="t-g">●</span> AI-native engineering  greenfield builds, AI workflows, AWS, Terraform\n' +
+            '<span class="t-p">●</span> AI &amp; automation        voice AI, agents, MCP servers, RAG\n' +
+            '<span class="t-a">●</span> Architecture &amp; CTO     reviews, due diligence, AI adoption, fractional CTO\n\n' +
             '<span class="t-dim">All hands-on, all senior. A few engagements at a time.</span>',
         'stack.txt':
-            'TypeScript  JavaScript  Node.js  Python  Laravel/PHP  React  Angular\n' +
-            'Flutter  PostgreSQL  MySQL  Redis  Docker  AWS  GCP  Terraform  CI/CD\n' +
-            'GraphQL  REST  AI/LLMs  MCP  Solidity  Ethereum\n\n' +
+            'AI/LLMs  Voice AI  Agents  MCP  RAG  AI coding agents\n' +
+            'TypeScript  Node.js  Python  React  Flutter  PostgreSQL  Redis\n' +
+            'AWS  GCP  Terraform  Docker  CI/CD  Laravel/PHP\n\n' +
             '<span class="t-dim">Language-agnostic, tool-obsessed.</span>',
         'contact.txt':
             'email     <a href="mailto:rok@auctoritas.si">rok@auctoritas.si</a>\n' +
@@ -2006,7 +1767,7 @@ const Swarm = (function() {
             row('Host', 'auctoritas.si'),
             row('Uptime', '20+ years'),
             row('Shell', 'rok.sh 1.0'),
-            row('Role', 'Co-founder &amp; CTO @ HeyRosie'),
+            row('Role', 'CTO @ HeyRosie'),
             row('Past', 'CTO @ CartHook (acq.), Head of Eng @ Rally'),
             row('AI', 'voice, agents, MCP, RAG'),
             row('Stack', 'TS · Python · PHP · Flutter · AWS'),
@@ -2217,11 +1978,6 @@ console.log(
 );
 
 })();
-</script>
-<script
-    src="https://widget.heyrosie.com/widget.js"
-    async
-    data-rosie-business-id="7ee39613-b8a0-4556-a5a9-85e236b2fd74">
 </script>
 </body>
 </html>
